@@ -17,7 +17,7 @@ jobs:
            git --version
            docker --version
       -  name:  checkout source code
-         uses:  actions/checkout@v4
+         uses:  actions/checkout@v6
       -  name:  verify source files
          run:  |
            pwd
@@ -25,3 +25,14 @@ jobs:
            ls k8s/
       -  name:  validate bash syntax
          run:  bash -n wisecow.sh
+      -  name:  building docker images
+         run:  |
+           docker build -t wisecow:ci .
+           docker images
+      -  name:  test container
+         run:  |
+           docker run -d --name wisecow-ci-test -p 127.0.0.1:8080:4499 wisecow:ci
+           docker ps
+           sleep 3
+      -  name:  Test HTTP response
+         run:  curl -fsS --max-time 5 http://127.0.0.1:8080
