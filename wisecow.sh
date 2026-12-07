@@ -7,21 +7,31 @@ rm -f $RSPFILE
 mkfifo $RSPFILE
 
 get_api() {
-	read line
-	echo $line
+    IFS= read -r line || return 1
+    echo "$line"
+
+    while IFS= read -r line; do
+        if [[ -z "$line" || "$line" == $'\r' ]]; then
+            return 0
+        fi
+    done
+
+    return 1
 }
 
 handleRequest() {
-    # 1) Process the request
-	get_api
-	mod=`fortune`
+    get_api
+    local body
+    body="<pre>$(fortune | cowsay)</pre>"
 
-cat <<EOF > $RSPFILE
-HTTP/1.1 200
-
-
-<pre>`cowsay $mod`</pre>
-EOF
+    {
+        printf 'HTTP/1.1 200 OK\r\n'
+        printf 'Content-Type: text/html; charset=utf-8\r\n'
+        printf 'Content-Length: %s\r\n' "$(printf '%s' "$body" | wc -c)"
+        printf 'Connection: close\r\n'
+        printf '\r\n'
+        printf '%s' "$body"
+    } > "$RSPFILE"
 }
 
 prerequisites() {

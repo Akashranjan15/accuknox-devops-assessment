@@ -1,0 +1,7 @@
+response
+*.log
+.env
+.env.*
+.venv/
+__pycache__/
+*.key

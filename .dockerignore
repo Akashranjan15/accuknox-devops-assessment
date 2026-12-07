@@ -1,0 +1,9 @@
+.git
+.gitignore
+response
+*.log
+.env
+.env.*
+__pycache__
+.venv
+screenshots/
