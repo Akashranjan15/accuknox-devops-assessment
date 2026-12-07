@@ -36,3 +36,15 @@ jobs:
            sleep 3
       -  name:  Test HTTP response
          run:  curl -fsS --max-time 5 http://127.0.0.1:8080
+      -  name:  Login to GHCR
+         env:
+           GHCR_TOKEN:  ${{ secrets.GITHUB_TOKEN }}
+         run:  |
+           echo "$GHCR_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      -  name:  Tag docker image
+         run:  docker tag wisecow:ci ghcr.io/akashranjan15/wisecow:$GITHUB_SHA
+      -  name:  Publish Docker image
+         run:  docker push ghcr.io/akashranjan15/wisecow:$GITHUB_SHA
+permissions:
+  contents:  read
+  packages:  write
