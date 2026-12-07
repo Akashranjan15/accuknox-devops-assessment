@@ -16,3 +16,12 @@ jobs:
            ls -la
            git --version
            docker --version
+      -  name:  checkout source code
+         uses:  actions/checkout@v4
+      -  name:  verify source files
+         run:  |
+           pwd
+           ls -la
+           ls k8s/
+      -  name:  validate bash syntax
+         run:  bash -n wisecow.sh
