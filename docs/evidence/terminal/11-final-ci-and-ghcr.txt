@@ -1,0 +1,33 @@
+=== TIMESTAMP ===
+2026-12-09T18:37:23+05:30
+=== LATEST WORKFLOW RUN FOR 8426c62f6735dd7a26724e0a9e5d002cfc1e65b0 ===
+completed	success	Improve Wisecow HTTP reliability with socat, HTML escaping, probes, a…	Wisecow CI Pipeline	main	push	48308677800	35s	2026-12-09T13:06:36Z
+completed	success	Implement system and application health monitoring scripts	Wisecow CI Pipeline	main	push	48299239461	30s	2026-12-09T12:12:46Z
+completed	success	Configure TLS termination using Traefik Kubernetes Ingress	Wisecow CI Pipeline	main	push	48287723695	27s	2026-12-09T11:05:00Z
+Latest Run ID: 48308677800
+{"conclusion":"success","databaseId":48308677800,"displayTitle":"Improve Wisecow HTTP reliability with socat, HTML escaping, probes, a…","headSha":"8426c62f6735dd7a26724e0a9e5d002cfc1e65b0","jobs":[{"completedAt":"2026-12-09T13:07:10Z","conclusion":"success","databaseId":148319711593,"name":"build-and-test","startedAt":"2026-12-09T13:06:40Z","status":"completed","steps":[{"conclusion":"success","name":"Set up job","number":1,"status":"completed"},{"conclusion":"success","name":"Check runner","number":2,"status":"completed"},{"conclusion":"success","name":"checkout source code","number":3,"status":"completed"},{"conclusion":"success","name":"verify source files","number":4,"status":"completed"},{"conclusion":"success","name":"validate bash syntax","number":5,"status":"completed"},{"conclusion":"success","name":"building docker images","number":6,"status":"completed"},{"conclusion":"success","name":"test container","number":7,"status":"completed"},{"conclusion":"success","name":"Test HTTP response","number":8,"status":"completed"},{"conclusion":"success","name":"Login to GHCR","number":9,"status":"completed"},{"conclusion":"success","name":"Tag docker image","number":10,"status":"completed"},{"conclusion":"success","name":"Publish Docker image","number":11,"status":"completed"},{"conclusion":"success","name":"Post checkout source code","number":22,"status":"completed"},{"conclusion":"success","name":"Complete job","number":23,"status":"completed"}],"url":"https://github.com/Akashranjan15/accuknox-devops-assessment/actions/runs/48308677800/job/148319711593"}],"status":"completed","url":"https://github.com/Akashranjan15/accuknox-devops-assessment/actions/runs/48308677800"}
+=== GHCR MANIFEST INSPECT ===
+{
+   "schemaVersion": 2,
+   "mediaType": "application/vnd.oci.image.index.v1+json",
+   "manifests": [
+      {
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+         "size": 1427,
+         "digest": "sha256:e062b0ef03df84d544509a41cd387aef5838b0d70e132cdeac828ad6aa4d4f58",
+         "platform": {
+            "architecture": "amd64",
+            "os": "linux"
+         }
+      },
+      {
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+         "size": 564,
+         "digest": "sha256:cb18ac541195d11927c9bad6ad7ec5138bbfe44fc550abc50941c728e7fb9195",
+         "platform": {
+            "architecture": "unknown",
+            "os": "unknown"
+         }
+      }
+   ]
+}

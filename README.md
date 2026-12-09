@@ -289,29 +289,36 @@ python3 scripts/application_health_checker.py https://wisecow.test:8443 --cacert
 
 ## 11. Validation Summary & Evidence
 
-An independent end-to-end validation was executed on **2026-12-09** against commit `44d15f1c08ed33e2459ace98999c174e0f198405`. Full test records are documented in [docs/evidence/test-results.md](docs/evidence/test-results.md).
+An independent end-to-end validation and reliability upgrade was executed on **2026-12-09** against final implementation commit & deployed image SHA `8426c62f6735dd7a26724e0a9e5d002cfc1e65b0` (following baseline validation on `44d15f1c08ed33e2459ace98999c174e0f198405`). Full test records are documented in [docs/evidence/test-results.md](docs/evidence/test-results.md).
 
 ### Key Observed Results
 
 - **Docker Baseline (`DOC-01`, `DOC-02`):** Clean image build on `debian:bookworm-slim`, confirmed `uid=10001(wisecow)`, but baseline `nc -lN` + FIFO testing exposed empty/truncated responses (`Size: 0B` on Req 6; `curl (18)` on an earlier run).
-- **Reliability Root Cause, Fix & Before/After Acceptance (`REL-01`, `REL-02`):**
+- **Reliability Root Cause, Fix & Isolated Acceptance (`REL-01`, `REL-02`):**
   - *Root Cause:* Upstream `wisecow.sh` wrote HTTP responses across six `printf` calls to a named FIFO (causing mid-header/mid-body truncation in `9/100` rapid sequential checks) and used single-shot `nc -lN` + `sleep 0.01` (closing the listening socket per request and failing `13/20` concurrent requests with `curl (52)` / Traefik `502`).
   - *Fix:* Replaced `netcat-openbsd` with `socat` (`fork`, `reuseaddr`, `backlog=64`) in `Dockerfile` / `wisecow.sh`, eliminated the FIFO in favor of single-atomic `printf` stdout responses, added HTML escaping (`&`, `<`, `>`), added 5-second `read` timeouts for malformed/stalled clients, and added HTTP `readinessProbe`/`livenessProbe` to `k8s/deployment.yaml`.
-  - *After Fix (Isolated Acceptance Tests):* **30/30** sequential HTTP 200 (`0.079s`–`0.188s`), **20/20** concurrent HTTP 200 at concurrency `5` (`0.101s`–`0.159s`) with 100% `Content-Length` match and valid Wisecow HTML, resilient to 0-byte/malformed/partial disconnects, zero zombie processes, and clean `SIGTERM` stop in `2.832s` (`ExitCode=143`).
-- **Kubernetes (`K8S-01`, `K8S-02`, `K8S-03`):** All 4 manifests (including updated `readinessProbe`/`livenessProbe` in `k8s/deployment.yaml`) passed server-side dry-run; live `wisecow-service` returned HTTP 200 Wisecow output via temporary port-forward.
-- **GitHub Actions & GHCR (`CI-01`, `CI-02`):** Run [`48299239461`](https://github.com/Akashranjan15/accuknox-devops-assessment/actions/runs/48299239461) succeeded in 27s and published `ghcr.io/akashranjan15/wisecow:44d15f1c08ed33e2459ace98999c174e0f198405` (`sha256:9835de79...`), verified via `docker manifest inspect` and authenticated Chrome UI screenshots.
-- **Automated CD (`CD-01`, `CD-02`):** `flock` lock contention test blocked duplicate runs (`exit 1`); starting `wisecow-deploy.timer` automatically rolled the live Deployment from `39e8742...` to `44d15f1...` with both pods `1/1 Running` (`0` restarts); timer was restored to `disabled`/`inactive`; running `deploy.sh` from `/tmp` succeeded as a no-op.
-- **Traefik TLS/HTTPS (`TLS-01`, `TLS-02`):** `TLSv1.3` (`HTTP/2 200`) handshake verified against `certs/wisecow.crt` (`SAN=DNS:wisecow.test`); untrusted request without `--cacert` failed with `curl: (60)`. Pre-fix live pods exhibited the baseline `nc -lN` failure mode (`9/10` sequential `200`, `1/10` `500`; `2/5` concurrent `200`, `3/5` `502`).
+  - *Isolated Container Acceptance Tests:* **30/30** sequential HTTP 200 (`0.079s`–`0.188s`), **20/20** concurrent HTTP 200 at concurrency `5` (`0.101s`–`0.159s`) with 100% `Content-Length` match and valid Wisecow HTML, resilient to 0-byte/malformed/partial disconnects, zero zombie processes, and clean `SIGTERM` stop in `2.832s` (`ExitCode=143`).
+- **Final GitHub Actions CI & GHCR (`CI-01`, `CI-02`, `CI-03`):** Run [`48308677800`](https://github.com/Akashranjan15/accuknox-devops-assessment/actions/runs/48308677800) passed all 13 steps (including 5 sequential + 5 concurrent HTTP checks) and published `ghcr.io/akashranjan15/wisecow:8426c62f6735dd7a26724e0a9e5d002cfc1e65b0` (`sha256:e062b0ef...`), verified via `docker manifest inspect` and refreshed Chrome UI screenshots.
+- **Automated CD & Live Probes (`CD-01`, `CD-02`, `CD-04`):** `flock` lock contention test blocked duplicate runs (`exit 1`); `wisecow-deploy.timer` automatically rolled the live Deployment forward to `:8426c62...` (`21.6s`) and was restored to `disabled`/`inactive`; `readinessProbe` and `livenessProbe` were patched onto the live Deployment (`wisecow-64b9db58fb-rn7rz`, `wisecow-64b9db58fb-rxlzw`, `1/1 Running`, `0` restarts); running `deploy.sh` from `/tmp` succeeded as a no-op.
+- **Final Live Kubernetes & Traefik HTTPS Tests (`K8S-04`, `TLS-03`):**
+  - *Live `wisecow-service` HTTP:* **30/30** sequential HTTP 200 (`0.088s`–`0.160s`) and **20/20** concurrent (`P=5`) HTTP 200 (`0.158s`–`0.260s`).
+  - *Live Traefik Ingress HTTPS (`wisecow.test`):* `TLSv1.3` (`HTTP/2 200`) verified with `certs/wisecow.crt` (`SAN=DNS:wisecow.test`), untrusted cert rejected (`curl` exit `60`), **30/30** sequential HTTP 200 (`0.110s`–`0.176s`), and **20/20** concurrent (`P=5`) HTTP 200 (`0.173s`–`0.319s`) — up from `9/10` sequential and `2/5` concurrent on the pre-fix image, with `0` pod restarts.
 - **Python Monitors (`MON-01`, `MON-02`):** Multi-sample system monitoring caught real host disk usage (`84.48% > 80%`) and isolated threshold alerts; application checker demonstrated live `UP -> DOWN -> UP` recovery, HTTPS `--cacert` verification, HTTP `503` warning, timeout handling, and clean `SIGINT` exit.
 
 ### Evidence Index
 
 - Complete Test Matrix: [docs/evidence/test-results.md](docs/evidence/test-results.md)
 - Architecture Reference: [docs/architecture.md](docs/architecture.md)
-- Genuine Browser Screenshots ([docs/evidence/screenshots/README.md](docs/evidence/screenshots/README.md)):
+- Screenshots Overview: [docs/evidence/screenshots/README.md](docs/evidence/screenshots/README.md)
+- **Browser Screenshots (Commit `8426c62`):**
   - GitHub Actions CI Success (`build-and-test`, 13/13 steps): [06-github-actions-success.png](docs/evidence/screenshots/06-github-actions-success.png)
-  - Published GHCR Private Package (`44d15f1c...`): [07-ghcr-published-image.png](docs/evidence/screenshots/07-ghcr-published-image.png)
+  - Published GHCR Private Package (`8426c62f...`): [07-ghcr-published-image.png](docs/evidence/screenshots/07-ghcr-published-image.png)
   - Live Kubernetes Wisecow App (HTTP `port-forward` to `svc/wisecow-service`): [wisecow-k8s-http-browser.png](docs/evidence/screenshots/wisecow-k8s-http-browser.png)
+- **Live Terminal Execution Screenshots ([docs/evidence/screenshots/terminal/README.md](docs/evidence/screenshots/terminal/README.md)):**
+  - *Live Commands:* [01-environment-versions.png](docs/evidence/screenshots/terminal/01-environment-versions.png), [02-docker-build.png](docs/evidence/screenshots/terminal/02-docker-build.png), [03-docker-container-nonroot.png](docs/evidence/screenshots/terminal/03-docker-container-nonroot.png), [04-kubernetes-resources.png](docs/evidence/screenshots/terminal/04-kubernetes-resources.png), [05-kubernetes-probes.png](docs/evidence/screenshots/terminal/05-kubernetes-probes.png), [06-sequential-http.png](docs/evidence/screenshots/terminal/06-sequential-http.png), [07-concurrent-http.png](docs/evidence/screenshots/terminal/07-concurrent-http.png), [09-tls-https-verified.png](docs/evidence/screenshots/terminal/09-tls-https-verified.png), [10-tls-negative-untrusted.png](docs/evidence/screenshots/terminal/10-tls-negative-untrusted.png), [13-final-kubernetes-pods-sha.png](docs/evidence/screenshots/terminal/13-final-kubernetes-pods-sha.png)
+  - *Live Status/Execution + Recorded/Appended Log Verification:* [08-systemd-cd-journal.png](docs/evidence/screenshots/terminal/08-systemd-cd-journal.png) (`systemctl status` + recorded `journalctl` rollout log), [11-system-health-monitor.png](docs/evidence/screenshots/terminal/11-system-health-monitor.png) (live monitor + `system_health.log` tail), [12-application-health-recovery.png](docs/evidence/screenshots/terminal/12-application-health-recovery.png) (live UP→DOWN→UP recovery + `application_health.log` tail)
+
+#### Selected Visual Highlights
 
 ![GitHub Actions CI Success](docs/evidence/screenshots/06-github-actions-success.png)
 
@@ -319,7 +326,13 @@ An independent end-to-end validation was executed on **2026-12-09** against comm
 
 ![Wisecow Live Kubernetes Browser Output](docs/evidence/screenshots/wisecow-k8s-http-browser.png)
 
-- Timestamped Terminal Evidence:
+![Concurrent HTTP Test (20/20 Pass)](docs/evidence/screenshots/terminal/07-concurrent-http.png)
+
+![TLSv1.3 Verified HTTPS Handshake](docs/evidence/screenshots/terminal/09-tls-https-verified.png)
+
+![Final Kubernetes Pods and Deployed SHA](docs/evidence/screenshots/terminal/13-final-kubernetes-pods-sha.png)
+
+- **Timestamped Terminal Text Logs:**
   - Environment & Cluster Baseline: [01-environment-versions.txt](docs/evidence/terminal/01-environment-versions.txt), [01-environment-services.txt](docs/evidence/terminal/01-environment-services.txt), [01-environment-k8s.txt](docs/evidence/terminal/01-environment-k8s.txt)
   - Docker Build & Runtime: [02-docker-validation.txt](docs/evidence/terminal/02-docker-validation.txt)
   - Kubernetes Manifests & Service: [03-kubernetes-validation.txt](docs/evidence/terminal/03-kubernetes-validation.txt)
@@ -329,16 +342,16 @@ An independent end-to-end validation was executed on **2026-12-09** against comm
   - System Health Monitor: [07-system-health-monitor.txt](docs/evidence/terminal/07-system-health-monitor.txt)
   - Application Health Checker: [08-application-health-checker.txt](docs/evidence/terminal/08-application-health-checker.txt)
   - Reliability Baseline vs. Acceptance Tests: [09-reliability-baseline-repro.txt](docs/evidence/terminal/09-reliability-baseline-repro.txt), [10-reliability-acceptance-tests.txt](docs/evidence/terminal/10-reliability-acceptance-tests.txt)
+  - Final Release (`8426c62`) CI, CD, Probes & Live HTTP/HTTPS Tests: [11-final-ci-and-ghcr.txt](docs/evidence/terminal/11-final-ci-and-ghcr.txt), [12-final-cd-and-probes-deploy.txt](docs/evidence/terminal/12-final-cd-and-probes-deploy.txt), [13-final-live-http-https-tests.txt](docs/evidence/terminal/13-final-live-http-https-tests.txt)
 
 ---
 
 ## 12. Known Limitations
 
 1. **Fork-Per-Connection Model (`socat` + Bash):** While `socat` resolves the listening gap, FIFO race, and bounded concurrency failures, each HTTP request still forks a Bash subshell running `fortune | cowsay` (`~90–160ms` latency) with `Connection: close`. It is designed for moderate assessment/demo traffic rather than high-throughput production workloads.
-2. **Live Cluster Pending Rollout:** The Minikube pods currently run commit `44d15f1c...` (pre-fix image) until these reliability fixes are committed, built by GitHub Actions, and rolled out.
-3. **Self-Signed Certificate:** `wisecow.crt` is self-signed for `wisecow.test` and requires explicit `--cacert certs/wisecow.crt` (or local trust installation) and local hostname resolution (`--resolve` or `/etc/hosts`).
-4. **Rollback Path Untested at Runtime:** Automated rollback and `~/.wisecow-failed-release` skipping in `scripts/deploy.sh` were verified by code review rather than intentionally breaking the running Deployment.
-5. **Hardcoded User Path in `systemd/wisecow-deploy.service`:** The service unit uses `%h/Akash Project/accuknox-devops-assessment/scripts/deploy.sh` and must be adjusted if cloned elsewhere.
+2. **Self-Signed Certificate:** `wisecow.crt` is self-signed for `wisecow.test` and requires explicit `--cacert certs/wisecow.crt` (or local trust installation) and local hostname resolution (`--resolve` or `/etc/hosts`).
+3. **Rollback Path Untested at Runtime:** Automated rollback and `~/.wisecow-failed-release` skipping in `scripts/deploy.sh` were verified by code review rather than intentionally breaking the running Deployment.
+4. **Hardcoded User Path in `systemd/wisecow-deploy.service`:** The service unit uses `%h/Akash Project/accuknox-devops-assessment/scripts/deploy.sh` and must be adjusted if cloned elsewhere.
 
 ---
 

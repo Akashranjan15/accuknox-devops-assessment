@@ -1,0 +1,34 @@
+=== TIMESTAMP ===
+2026-12-09T18:39:33.371683+05:30
+
+=== LIVE K8S SERVICE HTTP: 30 SEQUENTIAL ===
+Live HTTP Sequential: 30/30 passed | min=0.0879s max=0.1600s avg=0.1066s
+
+=== LIVE K8S SERVICE HTTP: 20 CONCURRENT (P=5) ===
+Live HTTP Concurrent (P=5): 20/20 passed | min=0.1580s max=0.2602s avg=0.2198s
+
+=== LIVE TRAEFIK HTTPS: VERIFIED HANDSHAKE (curl -v) ===
+* ALPN: curl offers h2,http/1.1
+* SSL connection using TLSv1.3 / TLS_AES_128_GCM_SHA256 / X25519MLKEM768 / RSASSA-PSS
+* ALPN: server accepted h2
+*   subject: CN=wisecow.test
+*   subjectAltName: "wisecow.test" matches cert's "wisecow.test"
+* SSL certificate verified via OpenSSL.
+< HTTP/2 200 
+< content-length: 283
+<pre> ___________________________________
+                ||     ||</pre>
+
+=== LIVE TRAEFIK HTTPS: NEGATIVE UNTRUSTED CERT TEST ===
+Negative exit=60 | err=curl: (60) SSL certificate OpenSSL verify result: self-signed certificate (18)
+
+=== LIVE TRAEFIK HTTPS: 30 SEQUENTIAL ===
+Live HTTPS Sequential: 30/30 passed | min=0.1096s max=0.1763s avg=0.1316s
+
+=== LIVE TRAEFIK HTTPS: 20 CONCURRENT (P=5) ===
+Live HTTPS Concurrent (P=5): 20/20 passed | min=0.1726s max=0.3192s avg=0.2375s
+
+=== POST-LOAD POD STATUS & RESTART CHECK ===
+NAME                       READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+wisecow-64b9db58fb-rn7rz   1/1     Running   0          66s   10.244.0.12   minikube   <none>           <none>
+wisecow-64b9db58fb-rxlzw   1/1     Running   0          53s   10.244.0.13   minikube   <none>           <none>

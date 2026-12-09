@@ -1,0 +1,102 @@
+=== TIMESTAMP ===
+2026-12-09T18:38:41+05:30
+=== STOP SYSTEMD TIMER (RESTORE ORIGINAL STATE) ===
+Timer enabled: disabled
+Timer active: inactive
+=== JOURNALCTL LOGS FOR CD ROLLOUT (8426c62) ===
+Dec 09 18:37:50 Aravinth-Ubuntu systemd[8202]: Started wisecow-deploy.timer - Check for Wisecow updates every minute.
+Dec 09 18:37:50 Aravinth-Ubuntu systemd[8202]: Starting wisecow-deploy.service - Wisecow Automated Kubernetes Deployment...
+Dec 09 18:37:52 Aravinth-Ubuntu bash[225349]: Latest commit: 8426c62f6735dd7a26724e0a9e5d002cfc1e65b0
+Dec 09 18:37:52 Aravinth-Ubuntu bash[225349]: Latest image: ghcr.io/akashranjan15/wisecow:8426c62f6735dd7a26724e0a9e5d002cfc1e65b0
+Dec 09 18:37:52 Aravinth-Ubuntu bash[225349]: Current image: ghcr.io/akashranjan15/wisecow:44d15f1c08ed33e2459ace98999c174e0f198405
+Dec 09 18:37:52 Aravinth-Ubuntu bash[225349]: New application version available
+Dec 09 18:37:58 Aravinth-Ubuntu bash[225349]: Image is available in GHCR
+Dec 09 18:37:58 Aravinth-Ubuntu bash[225349]: Verifying existing deployment...
+Dec 09 18:37:58 Aravinth-Ubuntu bash[225451]: deployment "wisecow" successfully rolled out
+Dec 09 18:37:58 Aravinth-Ubuntu bash[225349]: Deploying new application version...
+Dec 09 18:37:59 Aravinth-Ubuntu bash[225479]: deployment.apps/wisecow image updated
+Dec 09 18:37:59 Aravinth-Ubuntu bash[225502]: Waiting for deployment "wisecow" rollout to finish: 1 out of 2 new replicas have been updated...
+Dec 09 18:38:10 Aravinth-Ubuntu bash[225502]: Waiting for deployment "wisecow" rollout to finish: 1 out of 2 new replicas have been updated...
+Dec 09 18:38:10 Aravinth-Ubuntu bash[225502]: Waiting for deployment "wisecow" rollout to finish: 1 out of 2 new replicas have been updated...
+Dec 09 18:38:11 Aravinth-Ubuntu bash[225502]: Waiting for deployment "wisecow" rollout to finish: 1 old replicas are pending termination...
+Dec 09 18:38:12 Aravinth-Ubuntu bash[225502]: Waiting for deployment "wisecow" rollout to finish: 1 old replicas are pending termination...
+Dec 09 18:38:12 Aravinth-Ubuntu bash[225502]: deployment "wisecow" successfully rolled out
+Dec 09 18:38:12 Aravinth-Ubuntu bash[225349]: Deployment completed successfully
+Dec 09 18:38:12 Aravinth-Ubuntu systemd[8202]: Finished wisecow-deploy.service - Wisecow Automated Kubernetes Deployment.
+Dec 09 18:38:12 Aravinth-Ubuntu systemd[8202]: wisecow-deploy.service: Consumed 4.041s CPU time over 21.663s wall clock time, 42M memory peak.
+Dec 09 18:38:41 Aravinth-Ubuntu systemd[8202]: Stopped wisecow-deploy.timer - Check for Wisecow updates every minute.
+=== VERIFY CD DEPLOYMENT IMAGE BEFORE PROBE PATCH ===
+deployment "wisecow" successfully rolled out
+ghcr.io/akashranjan15/wisecow:8426c62f6735dd7a26724e0a9e5d002cfc1e65b0
+=== PATCH LIVE DEPLOYMENT WITH READINESS & LIVENESS PROBES (PRESERVING IMAGE) ===
+deployment.apps/wisecow patched
+=== WAIT FOR PROBE ROLLOUT ===
+Waiting for deployment "wisecow" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "wisecow" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "wisecow" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "wisecow" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "wisecow" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "wisecow" rollout to finish: 1 old replicas are pending termination...
+deployment "wisecow" successfully rolled out
+=== FINAL KUBERNETES DEPLOYMENT, PODS, PROBES, ENDPOINTS, SERVICE & INGRESS ===
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                                                   SELECTOR
+wisecow   2/2     2            2           3d20h   wisecow      ghcr.io/akashranjan15/wisecow:8426c62f6735dd7a26724e0a9e5d002cfc1e65b0   app=wisecow
+NAME                       READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+wisecow-64b9db58fb-rn7rz   1/1     Running   0          32s   10.244.0.12   minikube   <none>           <none>
+wisecow-64b9db58fb-rxlzw   1/1     Running   0          19s   10.244.0.13   minikube   <none>           <none>
+wisecow-64b9db58fb-rn7rz	phase=Running	ready=true	restarts=0	image=ghcr.io/akashranjan15/wisecow:8426c62f6735dd7a26724e0a9e5d002cfc1e65b0
+wisecow-64b9db58fb-rxlzw	phase=Running	ready=true	restarts=0	image=ghcr.io/akashranjan15/wisecow:8426c62f6735dd7a26724e0a9e5d002cfc1e65b0
+Name:                   wisecow
+Namespace:              wisecow
+CreationTimestamp:      Sat, 05 Dec 2026 22:38:02 +0530
+Labels:                 <none>
+Annotations:            deployment.kubernetes.io/revision: 7
+Selector:               app=wisecow
+Replicas:               2 desired | 2 updated | 2 total | 2 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  25% max unavailable, 25% max surge
+Pod Template:
+  Labels:  app=wisecow
+  Containers:
+   wisecow:
+    Image:         ghcr.io/akashranjan15/wisecow:8426c62f6735dd7a26724e0a9e5d002cfc1e65b0
+    Port:          4499/TCP
+    Host Port:     0/TCP
+    Liveness:      http-get http://:4499/ delay=15s timeout=3s period=20s successThreshold=1 failureThreshold=3
+    Readiness:     http-get http://:4499/ delay=5s timeout=3s period=10s successThreshold=1 failureThreshold=3
+    Environment:   <none>
+    Mounts:        <none>
+  Volumes:         <none>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  wisecow-56c49d8697 (0/0 replicas created), wisecow-9c47554f4 (0/0 replicas created), wisecow-69989fc557 (0/0 replicas created), wisecow-996685cc9 (0/0 replicas created), wisecow-8688465d6c (0/0 replicas created), wisecow-75fdc8595d (0/0 replicas created)
+NewReplicaSet:   wisecow-64b9db58fb (2/2 replicas created)
+Events:
+  Type    Reason             Age   From                   Message
+  ----    ------             ----  ----                   -------
+  Normal  ScalingReplicaSet  41m   deployment-controller  Scaled up replica set wisecow-8688465d6c from 0 to 1
+  Normal  ScalingReplicaSet  40m   deployment-controller  Scaled down replica set wisecow-996685cc9 from 2 to 1
+  Normal  ScalingReplicaSet  40m   deployment-controller  Scaled up replica set wisecow-8688465d6c from 1 to 2
+  Normal  ScalingReplicaSet  40m   deployment-controller  Scaled down replica set wisecow-996685cc9 from 1 to 0
+  Normal  ScalingReplicaSet  77s   deployment-controller  Scaled up replica set wisecow-75fdc8595d from 0 to 1
+  Normal  ScalingReplicaSet  66s   deployment-controller  Scaled down replica set wisecow-8688465d6c from 2 to 1
+  Normal  ScalingReplicaSet  66s   deployment-controller  Scaled up replica set wisecow-75fdc8595d from 1 to 2
+  Normal  ScalingReplicaSet  64s   deployment-controller  Scaled down replica set wisecow-8688465d6c from 1 to 0
+  Normal  ScalingReplicaSet  33s   deployment-controller  Scaled up replica set wisecow-64b9db58fb from 0 to 1
+  Normal  ScalingReplicaSet  20s   deployment-controller  Scaled down replica set wisecow-75fdc8595d from 2 to 1
+  Normal  ScalingReplicaSet  20s   deployment-controller  Scaled up replica set wisecow-64b9db58fb from 1 to 2
+  Normal  ScalingReplicaSet  7s    deployment-controller  Scaled down replica set wisecow-75fdc8595d from 1 to 0
+NAME                      TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE     SELECTOR
+service/wisecow-service   ClusterIP   10.105.224.18   <none>        80/TCP    3d19h   app=wisecow
+
+NAME                                                   ADDRESSTYPE   PORTS   ENDPOINTS                 AGE
+endpointslice.discovery.k8s.io/wisecow-service-rnj5b   IPv4          4499    10.244.0.12,10.244.0.13   3d19h
+
+NAME                                        CLASS     HOSTS          ADDRESS   PORTS     AGE
+ingress.networking.k8s.io/wisecow-ingress   traefik   wisecow.test             80, 443   132m
