@@ -1,0 +1,71 @@
+=== TIMESTAMP ===
+2026-12-09T18:04:49+05:30
+=== GITHUB ACTIONS JOB 148286782966 KEY STEPS (SANITIZED) ===
+build-and-test	validate bash syntax	﻿2026-12-09T12:12:53.2363125Z ##[group]Run bash -n wisecow.sh
+build-and-test	validate bash syntax	2026-12-09T12:12:53.2363770Z [36;1mbash -n wisecow.sh[0m
+build-and-test	validate bash syntax	2026-12-09T12:12:53.2409257Z shell: /usr/bin/bash -e {0}
+build-and-test	validate bash syntax	2026-12-09T12:12:53.2409751Z ##[endgroup]
+build-and-test	Test HTTP response	﻿2026-12-09T12:13:08.8971503Z ##[group]Run curl -fsS --max-time 5 http://127.0.0.1:8080
+build-and-test	Test HTTP response	2026-12-09T12:13:08.8972291Z [36;1mcurl -fsS --max-time 5 http://127.0.0.1:8080[0m
+build-and-test	Test HTTP response	2026-12-09T12:13:08.9020637Z shell: /usr/bin/bash -e {0}
+build-and-test	Test HTTP response	2026-12-09T12:13:08.9021097Z ##[endgroup]
+build-and-test	Test HTTP response	2026-12-09T12:13:08.9387506Z <pre> ________________________________________
+build-and-test	Test HTTP response	2026-12-09T12:13:08.9393708Z / Caution: breathing may be hazardous to \
+build-and-test	Test HTTP response	2026-12-09T12:13:08.9394456Z \ your health.                           /
+build-and-test	Test HTTP response	2026-12-09T12:13:08.9395068Z  ----------------------------------------
+build-and-test	Test HTTP response	2026-12-09T12:13:08.9396112Z         \   ^__^
+build-and-test	Test HTTP response	2026-12-09T12:13:08.9396684Z          \  (oo)\_______
+build-and-test	Test HTTP response	2026-12-09T12:13:08.9397256Z             (__)\       )\/\
+build-and-test	Test HTTP response	2026-12-09T12:13:08.9397843Z                 ||----w |
+build-and-test	Test HTTP response	2026-12-09T12:13:08.9398449Z                 ||     ||</pre>
+build-and-test	Login to GHCR	﻿2026-12-09T12:13:08.9469563Z ##[group]Run echo "$GHCR_TOKEN" | docker login ghcr.io -u "Akashranjan15" --password-stdin
+build-and-test	Login to GHCR	2026-12-09T12:13:08.9470246Z [36;1mecho "$GHCR_TOKEN" | docker login ghcr.io -u "Akashranjan15" --password-stdin[0m
+build-and-test	Login to GHCR	2026-12-09T12:13:08.9502357Z shell: /usr/bin/bash -e {0}
+build-and-test	Login to GHCR	2026-12-09T12:13:08.9502607Z env:
+build-and-test	Login to GHCR	2026-12-09T12:13:08.9505357Z   GHCR_TOKEN: ***
+build-and-test	Login to GHCR	2026-12-09T12:13:08.9505889Z ##[endgroup]
+build-and-test	Login to GHCR	2026-12-09T12:13:09.3756088Z 
+build-and-test	Login to GHCR	2026-12-09T12:13:09.3757088Z Login Succeeded
+build-and-test	Login to GHCR	2026-12-09T12:13:09.3757873Z WARNING! Your credentials are stored unencrypted in '/home/runner/.docker/config.json'.
+build-and-test	Login to GHCR	2026-12-09T12:13:09.3758557Z Configure a credential helper to remove this warning. See
+build-and-test	Login to GHCR	2026-12-09T12:13:09.3759233Z https://docs.docker.com/go/credential-store/
+build-and-test	Login to GHCR	2026-12-09T12:13:09.3759818Z 
+build-and-test	Tag docker image	﻿2026-12-09T12:13:09.3812107Z ##[group]Run docker tag wisecow:ci ghcr.io/akashranjan15/wisecow:$GITHUB_SHA
+build-and-test	Tag docker image	2026-12-09T12:13:09.3812669Z [36;1mdocker tag wisecow:ci ghcr.io/akashranjan15/wisecow:$GITHUB_SHA[0m
+build-and-test	Tag docker image	2026-12-09T12:13:09.3845246Z shell: /usr/bin/bash -e {0}
+build-and-test	Tag docker image	2026-12-09T12:13:09.3845795Z ##[endgroup]
+build-and-test	Publish Docker image	﻿2026-12-09T12:13:09.4384654Z ##[group]Run docker push ghcr.io/akashranjan15/wisecow:$GITHUB_SHA
+build-and-test	Publish Docker image	2026-12-09T12:13:09.4385199Z [36;1mdocker push ghcr.io/akashranjan15/wisecow:$GITHUB_SHA[0m
+build-and-test	Publish Docker image	2026-12-09T12:13:09.4417546Z shell: /usr/bin/bash -e {0}
+build-and-test	Publish Docker image	2026-12-09T12:13:09.4417810Z ##[endgroup]
+build-and-test	Publish Docker image	2026-12-09T12:13:09.4597881Z The push refers to repository [ghcr.io/akashranjan15/wisecow]
+build-and-test	Publish Docker image	2026-12-09T12:13:09.5640830Z 226018453d57: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.5642370Z 24e20cf24711: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.5656156Z d93c08dc263c: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.5664733Z 5572ccf216fe: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.5666687Z f761081c833d: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.5676087Z b1dd3d113aab: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.5687105Z d6585503bc5b: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.6624070Z 226018453d57: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.6635274Z 24e20cf24711: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.6637523Z d93c08dc263c: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.6638238Z 5572ccf216fe: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.6639109Z f761081c833d: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.6640035Z b1dd3d113aab: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.6641059Z d6585503bc5b: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.7617013Z 5572ccf216fe: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.7617586Z f761081c833d: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.7619402Z b1dd3d113aab: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.7619829Z d6585503bc5b: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.7620179Z 226018453d57: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.7620552Z 24e20cf24711: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.7620914Z d93c08dc263c: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:09.8621549Z d6585503bc5b: Waiting
+build-and-test	Publish Docker image	2026-12-09T12:13:10.7622715Z b1dd3d113aab: Layer already exists
+build-and-test	Publish Docker image	2026-12-09T12:13:11.6623180Z 5572ccf216fe: Pushed
+build-and-test	Publish Docker image	2026-12-09T12:13:11.6626125Z d6585503bc5b: Pushed
+build-and-test	Publish Docker image	2026-12-09T12:13:11.7623622Z 24e20cf24711: Pushed
+build-and-test	Publish Docker image	2026-12-09T12:13:11.8616356Z 226018453d57: Pushed
+build-and-test	Publish Docker image	2026-12-09T12:13:12.1619572Z d93c08dc263c: Pushed
+build-and-test	Publish Docker image	2026-12-09T12:13:12.8628309Z f761081c833d: Pushed
+build-and-test	Publish Docker image	2026-12-09T12:13:14.3706905Z 44d15f1c08ed33e2459ace98999c174e0f198405: digest: sha256:9835de79b4991eb7c41796365c30497b403b9864196184c8fd10e21d028820ce size: 856

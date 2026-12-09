@@ -1,0 +1,41 @@
+=== TIMESTAMP ===
+2026-12-09T17:54:19+05:30
+=== OS VERSION ===
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=resolute
+LOGO=ubuntu-logo
+Linux Aravinth-Ubuntu 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64 GNU/Linux
+=== GIT VERSION & REPO ===
+git version 2.53.0
+* main
+  remotes/origin/main
+  remotes/upstream/HEAD -> upstream/main
+  remotes/upstream/main
+## main...origin/main
+?? docs/
+Local HEAD: 44d15f1c08ed33e2459ace98999c174e0f198405
+Remote main: 44d15f1c08ed33e2459ace98999c174e0f198405
+origin	https://github.com/Akashranjan15/accuknox-devops-assessment.git (fetch)
+origin	https://github.com/Akashranjan15/accuknox-devops-assessment.git (push)
+upstream	https://github.com/nyrahul/wisecow.git (fetch)
+upstream	https://github.com/nyrahul/wisecow.git (push)
+=== TOOL VERSIONS ===
+Docker version 29.1.3, build 29.1.3-0ubuntu4.1
+minikube version: v1.39.0
+commit: 7a9f6a841470a207de8cf4bafcccee0969d8ba10
+Python 3.14.4
+OpenSSL 3.5.5 27 Jan 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)
+/usr/bin/gh
+=== DISK SPACE ===
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  231G  196G   24G  90% /

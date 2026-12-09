@@ -1,0 +1,14 @@
+=== TIMESTAMP ===
+2026-12-09T17:57:55+05:30
+=== BASH SYNTAX VALIDATION (scripts/deploy.sh) ===
+scripts/deploy.sh syntax OK
+=== COMPARE INSTALLED SYSTEMD UNITS VS REPO ===
+service unit matches repo
+timer unit matches repo
+=== SYSTEMD ANALYZE VERIFY ===
+/usr/lib/systemd/user/spice-vdagent.service:23: Unknown key 'StandardError' in section [Install], ignoring.
+=== CHECK FAILED RELEASE FILE ===
+No failed-release file present
+=== TEST LOCK CONTENTION ===
+Unable to acquire deployment lock. Skipping execution.
+Lock contention exit code: 1

@@ -1,0 +1,52 @@
+=== TIMESTAMP ===
+2026-12-09T17:58:47+05:30
+=== STOP SYSTEMD TIMER (RESTORE ORIGINAL STATE) ===
+Timer enabled: disabled
+Timer active: inactive
+=== JOURNALCTL LOGS FOR wisecow-deploy.service ===
+Dec 09 17:58:04 Aravinth-Ubuntu systemd[8202]: Started wisecow-deploy.timer - Check for Wisecow updates every minute.
+Dec 09 17:58:04 Aravinth-Ubuntu systemd[8202]: Starting wisecow-deploy.service - Wisecow Automated Kubernetes Deployment...
+Dec 09 17:58:06 Aravinth-Ubuntu bash[205245]: Latest commit: 44d15f1c08ed33e2459ace98999c174e0f198405
+Dec 09 17:58:06 Aravinth-Ubuntu bash[205245]: Latest image: ghcr.io/akashranjan15/wisecow:44d15f1c08ed33e2459ace98999c174e0f198405
+Dec 09 17:58:06 Aravinth-Ubuntu bash[205245]: Current image: ghcr.io/akashranjan15/wisecow:39e8742c50dea2cc6137b68f66c03d2b25b3f014
+Dec 09 17:58:06 Aravinth-Ubuntu bash[205245]: New application version available
+Dec 09 17:58:12 Aravinth-Ubuntu bash[205245]: Image is available in GHCR
+Dec 09 17:58:12 Aravinth-Ubuntu bash[205245]: Verifying existing deployment...
+Dec 09 17:58:12 Aravinth-Ubuntu bash[205407]: deployment "wisecow" successfully rolled out
+Dec 09 17:58:12 Aravinth-Ubuntu bash[205245]: Deploying new application version...
+Dec 09 17:58:13 Aravinth-Ubuntu bash[205430]: deployment.apps/wisecow image updated
+Dec 09 17:58:13 Aravinth-Ubuntu bash[205465]: Waiting for deployment "wisecow" rollout to finish: 1 out of 2 new replicas have been updated...
+Dec 09 17:58:22 Aravinth-Ubuntu bash[205465]: Waiting for deployment "wisecow" rollout to finish: 1 out of 2 new replicas have been updated...
+Dec 09 17:58:22 Aravinth-Ubuntu bash[205465]: Waiting for deployment "wisecow" rollout to finish: 1 out of 2 new replicas have been updated...
+Dec 09 17:58:22 Aravinth-Ubuntu bash[205465]: Waiting for deployment "wisecow" rollout to finish: 1 old replicas are pending termination...
+Dec 09 17:58:23 Aravinth-Ubuntu bash[205465]: Waiting for deployment "wisecow" rollout to finish: 1 old replicas are pending termination...
+Dec 09 17:58:23 Aravinth-Ubuntu bash[205465]: deployment "wisecow" successfully rolled out
+Dec 09 17:58:23 Aravinth-Ubuntu bash[205245]: Deployment completed successfully
+Dec 09 17:58:23 Aravinth-Ubuntu systemd[8202]: Finished wisecow-deploy.service - Wisecow Automated Kubernetes Deployment.
+Dec 09 17:58:23 Aravinth-Ubuntu systemd[8202]: wisecow-deploy.service: Consumed 4.045s CPU time over 19.387s wall clock time, 41.7M memory peak.
+Dec 09 17:58:47 Aravinth-Ubuntu systemd[8202]: Stopped wisecow-deploy.timer - Check for Wisecow updates every minute.
+=== KUBERNETES DEPLOYMENT & PODS AFTER CD ===
+deployment "wisecow" successfully rolled out
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                                                   SELECTOR
+wisecow   2/2     2            2           3d19h   wisecow      ghcr.io/akashranjan15/wisecow:44d15f1c08ed33e2459ace98999c174e0f198405   app=wisecow
+NAME                       READY   STATUS        RESTARTS   AGE     IP           NODE       NOMINATED NODE   READINESS GATES
+wisecow-8688465d6c-g4zmx   1/1     Running       0          26s     10.244.0.9   minikube   <none>           <none>
+wisecow-8688465d6c-g99mc   1/1     Running       0          35s     10.244.0.8   minikube   <none>           <none>
+wisecow-996685cc9-79ml6    1/1     Terminating   0          7h17m   10.244.0.5   minikube   <none>           <none>
+wisecow-996685cc9-klc5x    1/1     Terminating   0          7h17m   10.244.0.6   minikube   <none>           <none>
+wisecow-8688465d6c-g4zmx	phase=Running	ready=true	restarts=0	image=ghcr.io/akashranjan15/wisecow:44d15f1c08ed33e2459ace98999c174e0f198405
+wisecow-8688465d6c-g99mc	phase=Running	ready=true	restarts=0	image=ghcr.io/akashranjan15/wisecow:44d15f1c08ed33e2459ace98999c174e0f198405
+wisecow-996685cc9-79ml6	phase=Running	ready=true	restarts=0	image=ghcr.io/akashranjan15/wisecow:39e8742c50dea2cc6137b68f66c03d2b25b3f014
+wisecow-996685cc9-klc5x	phase=Running	ready=true	restarts=0	image=ghcr.io/akashranjan15/wisecow:39e8742c50dea2cc6137b68f66c03d2b25b3f014
+NAME                 DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                                                                   SELECTOR
+wisecow-56c49d8697   0         0         0       3d19h   wisecow      wisecow:v1.0                                                             app=wisecow,pod-template-hash=56c49d8697
+wisecow-69989fc557   0         0         0       44h     wisecow      ghcr.io/akashranjan15/wisecow:3e130cee87006bec8b4213a381c8d1c3d0d92ad3   app=wisecow,pod-template-hash=69989fc557
+wisecow-8688465d6c   2         2         2       36s     wisecow      ghcr.io/akashranjan15/wisecow:44d15f1c08ed33e2459ace98999c174e0f198405   app=wisecow,pod-template-hash=8688465d6c
+wisecow-996685cc9    0         0         0       7h17m   wisecow      ghcr.io/akashranjan15/wisecow:39e8742c50dea2cc6137b68f66c03d2b25b3f014   app=wisecow,pod-template-hash=996685cc9
+wisecow-9c47554f4    0         0         0       3d16h   wisecow      wisecow:v1.1                                                             app=wisecow,pod-template-hash=9c47554f4
+=== TEST DEPLOY.SH FROM UNRELATED DIRECTORY (/tmp) - NO-OP PATH ===
+Latest commit: 44d15f1c08ed33e2459ace98999c174e0f198405
+Latest image: ghcr.io/akashranjan15/wisecow:44d15f1c08ed33e2459ace98999c174e0f198405
+Current image: ghcr.io/akashranjan15/wisecow:44d15f1c08ed33e2459ace98999c174e0f198405
+deployment "wisecow" successfully rolled out
+Application is already up to date

@@ -1,0 +1,73 @@
+=== DOCKER SERVICE STATUS ===
+active
+29.1.3 linux/x86_64
+=== MINIKUBE STATUS ===
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+
+=== REPOSITORY STRUCTURE ===
+.
+./certs
+./certs/wisecow.crt
+./certs/wisecow.key
+./Dockerfile
+./.dockerignore
+./docs
+./docs/evidence
+./docs/evidence/screenshots
+./docs/evidence/terminal
+./k8s
+./k8s/deployment.yaml
+./k8s/ingress.yaml
+./k8s/namespace.yaml
+./k8s/service.yaml
+./LICENSE
+./README.md
+./response
+./scripts
+./scripts/application_health_checker.py
+./scripts/application_health.log
+./scripts/deploy.sh
+./scripts/__pycache__
+./scripts/__pycache__/application_health_checker.cpython-314.pyc
+./scripts/__pycache__/system_health_monitor.cpython-314.pyc
+./scripts/system_health.log
+./scripts/system_health_monitor.py
+./systemd
+./systemd/wisecow-deploy.service
+./systemd/wisecow-deploy.timer
+./wisecow.sh
+=== SYSTEMD USER SERVICE & TIMER STATUS ===
+UNIT FILE              STATE    PRESET
+wisecow-deploy.service static   -
+wisecow-deploy.timer   disabled enabled
+
+2 unit files listed.
+○ wisecow-deploy.timer - Check for Wisecow updates every minute
+     Loaded: loaded (/home/Akash/.config/systemd/user/wisecow-deploy.timer; disabled; preset: enabled)
+     Active: inactive (dead)
+    Trigger: n/a
+   Triggers: ● wisecow-deploy.service
+
+Dec 09 10:41:06 Aravinth-Ubuntu systemd[8202]: Started wisecow-deploy.timer - Check for Wisecow updates every minute.
+Dec 09 10:44:02 Aravinth-Ubuntu systemd[8202]: Stopped wisecow-deploy.timer - Check for Wisecow updates every minute.
+○ wisecow-deploy.service - Wisecow Automated Kubernetes Deployment
+     Loaded: loaded (/home/Akash/.config/systemd/user/wisecow-deploy.service; static)
+     Active: inactive (dead)
+
+Dec 09 10:42:35 Aravinth-Ubuntu systemd[8202]: Finished wisecow-deploy.service - Wisecow Automated Kubernetes Deployment.
+Dec 09 10:42:35 Aravinth-Ubuntu systemd[8202]: wisecow-deploy.service: Consumed 1.931s CPU time over 3.215s wall clock time, 41.6M memory peak.
+Dec 09 10:43:36 Aravinth-Ubuntu systemd[8202]: Starting wisecow-deploy.service - Wisecow Automated Kubernetes Deployment...
+Dec 09 10:43:38 Aravinth-Ubuntu bash[34988]: Latest commit: 39e8742c50dea2cc6137b68f66c03d2b25b3f014
+Dec 09 10:43:38 Aravinth-Ubuntu bash[34988]: Latest image: ghcr.io/akashranjan15/wisecow:39e8742c50dea2cc6137b68f66c03d2b25b3f014
+Dec 09 10:43:38 Aravinth-Ubuntu bash[34988]: Current image: ghcr.io/akashranjan15/wisecow:39e8742c50dea2cc6137b68f66c03d2b25b3f014
+Dec 09 10:43:39 Aravinth-Ubuntu bash[35144]: deployment "wisecow" successfully rolled out
+Dec 09 10:43:39 Aravinth-Ubuntu bash[34988]: Application is already up to date
+Dec 09 10:43:39 Aravinth-Ubuntu systemd[8202]: Finished wisecow-deploy.service - Wisecow Automated Kubernetes Deployment.
+Dec 09 10:43:39 Aravinth-Ubuntu systemd[8202]: wisecow-deploy.service: Consumed 1.894s CPU time over 2.759s wall clock time, 40.6M memory peak.
+disabled
+inactive

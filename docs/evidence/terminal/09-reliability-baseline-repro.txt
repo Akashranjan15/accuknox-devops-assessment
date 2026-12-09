@@ -1,0 +1,38 @@
+=== BASELINE REPRODUCTION 1 (task-175, 2026-12-09T18:20+05:30) ===
+=== REPRO 1: 30 SEQUENTIAL RAW SOCKET / HTTP CHECKS ===
+Sequential: 30/30 succeeded, 0 failed
+
+=== REPRO 2: 20 CONCURRENT REQUESTS (CONCURRENCY=5) ===
+Concurrent: 7/20 succeeded, 13 failed
+  FAIL: (1, 52, '000:0', 'curl: (52) Empty reply from server')
+  FAIL: (4, 52, '000:0', 'curl: (52) Empty reply from server')
+  FAIL: (5, 52, '000:0', 'curl: (52) Empty reply from server')
+  FAIL: (7, 52, '000:0', 'curl: (52) Empty reply from server')
+  FAIL: (8, 52, '000:0', 'curl: (52) Empty reply from server')
+  FAIL: (10, 52, '000:0', 'curl: (52) Empty reply from server')
+  FAIL: (11, 52, '000:0', 'curl: (52) Empty reply from server')
+  FAIL: (12, 52, '000:0', 'curl: (52) Empty reply from server')
+  FAIL: (13, 52, '000:0', 'curl: (52) Empty reply from server')
+  FAIL: (16, 52, '000:0', 'curl: (52) Empty reply from server')
+
+=== REPRO 3: EARLY DISCONNECT / MALFORMED CLIENT ===
+After 0-byte disconnect, curl rc: 0 err: '' out: 'HTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\nContent-Length: 1407\nConnection: close\n\n<pre> ___________________'
+
+=== CONTAINER LOGS ===
+Wisdom served on port=4499...
+GET / HTTP/1.1
+GET / HTTP/1.1
+GET / HTTP/1.1
+GET / HTTP/1.1
+
+=== BASELINE REPRODUCTION 2 (task-180, 2026-12-09T18:21+05:30) ===
+100 sequential requests: 91/100 full valid responses, 9 anomalies
+ANOMALY: (2, 0, b'HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n', b'')
+ANOMALY: (3, 0, b'HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 299\r\n', b'')
+ANOMALY: (5, 0, b'HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n', b'')
+ANOMALY: (19, 18, b'HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 395\r\nConnection: close\r\n', b'curl: (18) transfer closed with 395 bytes remaining to read\n')
+ANOMALY: (34, 18, b'HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 475\r\nConnection: close\r\n\r\n', b'curl: (18) end of response with 475 bytes missing\n')
+ANOMALY: (48, 0, b'HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 307\r\n', b'')
+ANOMALY: (66, 0, b'HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n', b'')
+ANOMALY: (67, 0, b'HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n', b'')
+ANOMALY: (94, 18, b'HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 263\r\nConnection: close\r\n', b'curl: (18) transfer closed with 263 bytes remaining to read\n')

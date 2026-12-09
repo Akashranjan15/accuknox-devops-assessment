@@ -1,0 +1,96 @@
+=== TIMESTAMP ===
+2026-12-09T17:56:27+05:30
+=== BASH SYNTAX CHECK (wisecow.sh) ===
+wisecow.sh syntax OK
+=== DOCKER BUILD ===
+Sending build context to Docker daemon   72.7kB
+Step 1/10 : FROM debian:bookworm-slim
+ ---> e67eeead736f
+Step 2/10 : RUN apt-get update && apt-get install -y --no-install-recommends bash fortune-mod fortunes-min cowsay netcat-openbsd && rm -rf /var/lib/apt/lists/*
+ ---> Using cache
+ ---> 8eccbe9e7e1f
+Step 3/10 : ENV PATH="/usr/games:${PATH}"
+ ---> Using cache
+ ---> 34e7494bb462
+Step 4/10 : RUN groupadd -g 10001 wisecow && useradd -u 10001 -g 10001 wisecow
+ ---> Using cache
+ ---> e64f45d8c653
+Step 5/10 : WORKDIR /app
+ ---> Using cache
+ ---> 7aab834c37f0
+Step 6/10 : COPY wisecow.sh /app/wisecow.sh
+ ---> Using cache
+ ---> 517bbb9991bc
+Step 7/10 : RUN chmod +x wisecow.sh && chown -R wisecow:wisecow /app
+ ---> Using cache
+ ---> 031b0f9a4fea
+Step 8/10 : USER wisecow
+ ---> Using cache
+ ---> 8d340d6754f4
+Step 9/10 : EXPOSE 4499
+ ---> Using cache
+ ---> 3b13fc596910
+Step 10/10 : CMD ["./wisecow.sh"]
+ ---> Using cache
+ ---> 752f31301022
+Successfully built 752f31301022
+Successfully tagged wisecow-validation:20261209
+=== INSPECT IMAGE METADATA ===
+User=wisecow ExposedPorts=map[4499/tcp:{}] Cmd=[./wisecow.sh] Workdir=/app
+=== RUN TEMPORARY CONTAINER ===
+320a6ed7574a94eb99d39395383364b7a7f5ddb6ada792d8b91b422a0512a5d9
+=== CONTAINER STATUS ===
+NAMES                    IMAGE                         STATUS         PORTS
+wisecow-validation-tmp   wisecow-validation:20261209   Up 3 seconds   127.0.0.1:18080->4499/tcp
+=== NON-ROOT USER VERIFICATION ===
+uid=10001(wisecow) gid=10001(wisecow) groups=10001(wisecow)
+USER                UID                 PID                 COMMAND
+10001               10001               203894              bash
+10001               10001               203948              cat
+10001               10001               203949              nc
+10001               10001               203951              bash
+=== CONTAINER LOGS ===
+Wisdom served on port=4499...
+=== SAMPLE HTTP 200 RESPONSE ===
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 287
+Connection: close
+
+<pre> ____________________________________
+/ Is that really YOU that is reading \
+\ this?                              /
+ ------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||</pre>
+=== 10 SEQUENTIAL HTTP REQUESTS ===
+Request 1 (exit=0): HTTP 200 | Time: 0.134631s | Size: 221B
+Request 2 (exit=0): HTTP 200 | Time: 0.118837s | Size: 303B
+Request 3 (exit=0): HTTP 200 | Time: 0.133030s | Size: 377B
+Request 4 (exit=0): HTTP 200 | Time: 0.145122s | Size: 509B
+Request 5 (exit=0): HTTP 200 | Time: 0.135130s | Size: 571B
+Request 6 (exit=0): HTTP 200 | Time: 0.131084s | Size: 0B
+Request 7 (exit=0): HTTP 200 | Time: 0.115683s | Size: 251B
+Request 8 (exit=0): HTTP 200 | Time: 0.113166s | Size: 395B
+Request 9 (exit=0): HTTP 200 | Time: 0.121850s | Size: 295B
+Request 10 (exit=0): HTTP 200 | Time: 0.138097s | Size: 303B
+=== CONTAINER LOGS AFTER REQUESTS ===
+Wisdom served on port=4499...
+GET / HTTP/1.1
+GET / HTTP/1.1
+GET / HTTP/1.1
+GET / HTTP/1.1
+GET / HTTP/1.1
+GET / HTTP/1.1
+GET / HTTP/1.1
+GET / HTTP/1.1
+GET / HTTP/1.1
+GET / HTTP/1.1
+GET / HTTP/1.1
+=== CLEANUP TEMPORARY CONTAINER & IMAGE ===
+Temporary container and image removed.
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+IMAGE   ID             DISK USAGE   CONTENT SIZE   EXTRA

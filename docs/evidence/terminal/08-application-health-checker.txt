@@ -1,0 +1,55 @@
+=== TIMESTAMP ===
+2026-12-09T18:02:52+05:30
+=== PYTHON SYNTAX & CLI HELP ===
+application_health_checker.py syntax OK
+usage: application_health_checker.py [-h] [--cacert CACERT] url
+
+Application Health Checker
+
+positional arguments:
+  url              Application URL to monitor
+
+options:
+  -h, --help       show this help message and exit
+  --cacert CACERT  Trusted TLS certificate file
+=== UP -> DOWN -> UP RECOVERY TEST (PORT-FORWARD 127.0.0.1:18082 -> svc/wisecow-service:80) ===
+[DRIVER] Phase 1: Starting temporary port-forward (18082:80)...
+[DRIVER] Starting application_health_checker.py (UP phase ~15s)...
+Application Health Checker Started
+Target URL: http://127.0.0.1:18082
+Check Interval: 10 seconds
+Log File: /home/Akash/Akash Project/accuknox-devops-assessment/scripts/application_health.log
+Press Ctrl+C to stop monitoring
+
+[OK] UP | http://127.0.0.1:18082 | HTTP 200 | Response Time: 105.79 ms
+[OK] UP | http://127.0.0.1:18082 | HTTP 200 | Response Time: 1204.77 ms
+[DRIVER] Phase 2: Stopping port-forward to simulate DOWN (~20s)...
+[ALERT] DOWN | http://127.0.0.1:18082 | <urlopen error [Errno 111] Connection refused>
+[ALERT] DOWN | http://127.0.0.1:18082 | <urlopen error [Errno 111] Connection refused>
+[DRIVER] Phase 3: Restarting port-forward to verify automatic recovery (~15s)...
+[OK] UP | http://127.0.0.1:18082 | HTTP 200 | Response Time: 75.78 ms
+[DRIVER] Phase 4: Sending SIGINT for graceful shutdown...
+
+Application Health Checker Stopped
+[DRIVER] Exit code after SIGINT: 0
+
+=== HTTPS SUPPORT VALIDATION (--cacert certs/wisecow.crt + wisecow.test resolution) ===
+--- HTTPS with trusted certs/wisecow.crt ---
+[OK] UP | https://wisecow.test:8443 | HTTP 200 | Response Time: 163.18 ms
+--- HTTPS without trusted cafile (expect verification error) ---
+[ALERT] DOWN | https://wisecow.test:8443 | <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>
+
+=== HTTP NON-2XX & TIMEOUT CLASSIFICATION TEST (LOCAL EPHEMERAL SERVER) ===
+[ALERT] DOWN | http://127.0.0.1:42277/status | HTTP 503
+[ALERT] DOWN | http://127.0.0.1:42277/slow | timed out
+
+=== NEW LOG ENTRIES IN scripts/application_health.log ===
+2026-12-09 18:02:56,780 - INFO - UP | http://127.0.0.1:18082 | HTTP 200 | Response Time: 105.79 ms
+2026-12-09 18:03:07,989 - INFO - UP | http://127.0.0.1:18082 | HTTP 200 | Response Time: 1204.77 ms
+2026-12-09 18:03:17,992 - ERROR - DOWN | http://127.0.0.1:18082 | <urlopen error [Errno 111] Connection refused>
+2026-12-09 18:03:27,995 - ERROR - DOWN | http://127.0.0.1:18082 | <urlopen error [Errno 111] Connection refused>
+2026-12-09 18:03:38,071 - INFO - UP | http://127.0.0.1:18082 | HTTP 200 | Response Time: 75.78 ms
+2026-12-09 18:03:50,034 - INFO - UP | https://wisecow.test:8443 | HTTP 200 | Response Time: 163.18 ms
+2026-12-09 18:03:50,100 - ERROR - DOWN | https://wisecow.test:8443 | <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1081)>
+2026-12-09 18:03:50,637 - WARNING - DOWN | http://127.0.0.1:42277/status | HTTP 503
+2026-12-09 18:03:55,648 - ERROR - DOWN | http://127.0.0.1:42277/slow | timed out

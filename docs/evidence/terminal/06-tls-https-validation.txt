@@ -1,0 +1,138 @@
+=== TIMESTAMP ===
+2026-12-09T17:59:04+05:30
+=== PODS AFTER ROLLOUT SETTLED ===
+NAME                       READY   STATUS    RESTARTS   AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+wisecow-8688465d6c-g4zmx   1/1     Running   0          43s   10.244.0.9   minikube   <none>           <none>
+wisecow-8688465d6c-g99mc   1/1     Running   0          52s   10.244.0.8   minikube   <none>           <none>
+=== TRAEFIK, INGRESSCLASS, INGRESS, TLS SECRET METADATA ===
+NAME                           READY   STATUS    RESTARTS   AGE     IP           NODE       NOMINATED NODE   READINESS GATES
+pod/traefik-694bf4bcbf-5bwzc   1/1     Running   0          3h49m   10.244.0.7   minikube   <none>           <none>
+
+NAME              TYPE           CLUSTER-IP      EXTERNAL-IP   PORT(S)                                     AGE     SELECTOR
+service/traefik   LoadBalancer   10.110.158.77   <pending>     8080:32669/TCP,80:31955/TCP,443:31184/TCP   3h49m   app.kubernetes.io/instance=traefik-kube-system,app.kubernetes.io/name=traefik
+NAME                CONTROLLER                      PARAMETERS   AGE
+traefik (default)   traefik.io/ingress-controller   <none>       3h49m
+NAME              CLASS     HOSTS          ADDRESS   PORTS     AGE
+wisecow-ingress   traefik   wisecow.test             80, 443   92m
+NAME          TYPE                DATA   AGE
+wisecow-tls   kubernetes.io/tls   2      130m
+=== LOCAL CERT & KEY PERMISSIONS AND GIT/DOCKER EXCLUSIONS ===
+total 16
+drwxrwxr-x 2 Akash Akash  4096 Dec  9 15:37 .
+drwxrwxr-x 9 Akash docker 4096 Dec  9 17:54 ..
+-rw------- 1 Akash Akash  1155 Dec  9 15:37 wisecow.crt
+-rw------- 1 Akash Akash  1704 Dec  9 15:37 wisecow.key
+certs/wisecow.crt mode=600 (-rw-------) owner=Akash:Akash
+certs/wisecow.key mode=600 (-rw-------) owner=Akash:Akash
+.gitignore:8:certs/	certs/wisecow.crt
+.gitignore:8:certs/	certs/wisecow.key
+10:certs/
+=== X509 CERTIFICATE METADATA & SAN ===
+subject=CN=wisecow.test
+issuer=CN=wisecow.test
+notBefore=Dec  9 10:07:36 2026 GMT
+notAfter=Dec  9 10:07:36 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:wisecow.test
+=== PORT-FORWARD TO TRAEFIK (127.0.0.1:8443 -> svc/traefik:443) ===
+=== TLS HANDSHAKE & CERTIFICATE VERIFICATION (curl -v) ===
+* Added wisecow.test:8443:127.0.0.1 to DNS cache
+* Hostname wisecow.test was found in DNS cache
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0*   Trying 127.0.0.1:8443...
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [1567 bytes data]
+* SSL Trust Anchors:
+*   CAfile: certs/wisecow.crt
+*   CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [1210 bytes data]
+* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+{ [1 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [19 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [825 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [36 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [36 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_128_GCM_SHA256 / X25519MLKEM768 / RSASSA-PSS
+* ALPN: server accepted h2
+* Server certificate:
+*   subject: CN=wisecow.test
+*   start date: Dec  9 10:07:36 2026 GMT
+*   expire date: Dec  9 10:07:36 2027 GMT
+*   issuer: CN=wisecow.test
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+*   subjectAltName: "wisecow.test" matches cert's "wisecow.test"
+* SSL certificate verified via OpenSSL.
+* Established connection to wisecow.test (127.0.0.1 port 8443) from 127.0.0.1 port 55912 
+* using HTTP/2
+* [HTTP/2] [1] OPENED stream for https://wisecow.test:8443/
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: wisecow.test:8443]
+* [HTTP/2] [1] [:path: /]
+* [HTTP/2] [1] [user-agent: curl/8.18.0]
+* [HTTP/2] [1] [accept: */*]
+} [5 bytes data]
+> GET / HTTP/2
+> Host: wisecow.test:8443
+> User-Agent: curl/8.18.0
+> Accept: */*
+> 
+* Request completely sent off
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [122 bytes data]
+< HTTP/2 200 
+< content-type: text/html; charset=utf-8
+< content-length: 287
+< date: Wed, 09 Dec 2026 12:29:09 GMT
+< 
+{ [5 bytes data]
+100    287 100    287   0      0   2451      0                              0100    287 100    287   0      0   2447      0                              0100    287 100    287   0      0   2443      0                              0
+* Connection #0 to host wisecow.test:8443 left intact
+<pre> ____________________________________
+/ You will be a winner today. Pick a \
+\ fight with a four-year-old.        /
+ ------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||</pre>
+=== NEGATIVE TRUST TEST (WITHOUT --cacert) ===
+curl: (60) SSL certificate OpenSSL verify result: self-signed certificate (18)
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the webpage mentioned above.
+Negative test exit code: 60
+=== 10 SEQUENTIAL HTTPS REQUESTS ===
+HTTPS Seq 1 (exit=0): HTTP 200 | TLS 0 | Time: 0.109117s | Size: 287B
+HTTPS Seq 2 (exit=0): HTTP 200 | TLS 0 | Time: 0.124583s | Size: 659B
+HTTPS Seq 3 (exit=0): HTTP 200 | TLS 0 | Time: 0.114702s | Size: 659B
+HTTPS Seq 4 (exit=0): HTTP 200 | TLS 0 | Time: 0.118107s | Size: 336B
+HTTPS Seq 5 (exit=0): HTTP 200 | TLS 0 | Time: 0.109474s | Size: 271B
+HTTPS Seq 6 (exit=0): HTTP 200 | TLS 0 | Time: 0.112057s | Size: 299B
+HTTPS Seq 7 (exit=0): HTTP 200 | TLS 0 | Time: 0.108638s | Size: 299B
+HTTPS Seq 8 (exit=0): HTTP 200 | TLS 0 | Time: 0.109119s | Size: 389B
+HTTPS Seq 9 (exit=0): HTTP 500 | TLS 0 | Time: 0.116132s | Size: 21B
+HTTPS Seq 10 (exit=0): HTTP 200 | TLS 0 | Time: 0.104258s | Size: 227B
+=== BOUNDED CONCURRENCY TEST (5 CONCURRENT HTTPS REQUESTS) ===
+HTTPS Conc 3 (exit=0): HTTP 502 | Time: 0.132676s | Size: 11B
+HTTPS Conc 5 (exit=0): HTTP 200 | Time: 0.135439s | Size: 227B
+HTTPS Conc 1 (exit=0): HTTP 502 | Time: 0.133195s | Size: 11B
+HTTPS Conc 2 (exit=0): HTTP 200 | Time: 0.153622s | Size: 326B
+HTTPS Conc 4 (exit=0): HTTP 502 | Time: 0.146200s | Size: 11B

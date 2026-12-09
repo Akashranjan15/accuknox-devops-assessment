@@ -21,3 +21,19 @@ spec:
            imagePullPolicy:  IfNotPresent
            ports:
              -  containerPort:  4499
+           readinessProbe:
+             httpGet:
+               path: /
+               port: 4499
+             initialDelaySeconds: 5
+             periodSeconds: 10
+             timeoutSeconds: 3
+             failureThreshold: 3
+           livenessProbe:
+             httpGet:
+               path: /
+               port: 4499
+             initialDelaySeconds: 15
+             periodSeconds: 20
+             timeoutSeconds: 3
+             failureThreshold: 3

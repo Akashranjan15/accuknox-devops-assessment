@@ -1,0 +1,64 @@
+=== TIMESTAMP ===
+2026-12-09T17:57:24+05:30
+=== GH AUTH STATUS (NO TOKENS) ===
+github.com
+  ✓ Logged in to github.com account Akashranjan15 (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+=== REPO VISIBILITY & METADATA ===
+{"defaultBranchRef":{"name":"main"},"isPrivate":true,"name":"accuknox-devops-assessment","url":"https://github.com/Akashranjan15/accuknox-devops-assessment","visibility":"PRIVATE"}
+=== RECENT WORKFLOW RUNS ===
+completed	success	Implement system and application health monitoring scripts	Wisecow CI Pipeline	main	push	48299239461	30s	2026-12-09T12:12:46Z
+completed	success	Configure TLS termination using Traefik Kubernetes Ingress	Wisecow CI Pipeline	main	push	48287723695	27s	2026-12-09T11:05:00Z
+completed	success	Implemented pull-based automated kubernetes deployment	Wisecow CI Pipeline	main	push	48233910767	27s	2026-12-09T05:09:59Z
+completed	success	Add Automated GHCR Publishing	Wisecow CI Pipeline	main	push	47820352107	33s	2026-12-07T13:18:58Z
+completed	success	Adding Automated Docker build and HTTP Testing	Wisecow CI Pipeline	main	push	47808541805	27s	2026-12-07T11:17:06Z
+completed	success	Add Source checkout and bash syntax validation	Wisecow CI Pipeline	main	push	47801432595	7s	2026-12-07T10:34:06Z
+completed	success	Add initial Github Action CI Workflow	Wisecow CI Pipeline	main	push	47794111510	8s	2026-12-07T09:50:47Z
+
+=== LATEST WORKFLOW RUN DETAILS (48299239461) ===
+{"conclusion":"success","createdAt":"2026-12-09T12:12:46Z","databaseId":48299239461,"displayTitle":"Implement system and application health monitoring scripts","event":"push","headBranch":"main","headSha":"44d15f1c08ed33e2459ace98999c174e0f198405","jobs":[{"completedAt":"2026-12-09T12:13:16Z","conclusion":"success","databaseId":148286782966,"name":"build-and-test","startedAt":"2026-12-09T12:12:49Z","status":"completed","steps":[{"conclusion":"success","name":"Set up job","number":1,"status":"completed"},{"conclusion":"success","name":"Check runner","number":2,"status":"completed"},{"conclusion":"success","name":"checkout source code","number":3,"status":"completed"},{"conclusion":"success","name":"verify source files","number":4,"status":"completed"},{"conclusion":"success","name":"validate bash syntax","number":5,"status":"completed"},{"conclusion":"success","name":"building docker images","number":6,"status":"completed"},{"conclusion":"success","name":"test container","number":7,"status":"completed"},{"conclusion":"success","name":"Test HTTP response","number":8,"status":"completed"},{"conclusion":"success","name":"Login to GHCR","number":9,"status":"completed"},{"conclusion":"success","name":"Tag docker image","number":10,"status":"completed"},{"conclusion":"success","name":"Publish Docker image","number":11,"status":"completed"},{"conclusion":"success","name":"Post checkout source code","number":22,"status":"completed"},{"conclusion":"success","name":"Complete job","number":23,"status":"completed"}],"url":"https://github.com/Akashranjan15/accuknox-devops-assessment/actions/runs/48299239461/job/148286782966"}],"status":"completed","updatedAt":"2026-12-09T12:13:16Z","url":"https://github.com/Akashranjan15/accuknox-devops-assessment/actions/runs/48299239461"}
+=== WORKFLOW RUN STEPS ===
+
+✓ main Wisecow CI Pipeline · 48299239461
+Triggered via push about 14 minutes ago
+
+JOBS
+✓ build-and-test in 27s (ID 148286782966)
+
+For more information about the job, try: gh run view --job=148286782966
+View this run on GitHub: https://github.com/Akashranjan15/accuknox-devops-assessment/actions/runs/48299239461
+=== VERIFY GHCR MANIFEST FOR LATEST COMMIT SHA ===
+Head SHA: 44d15f1c08ed33e2459ace98999c174e0f198405
+{
+   "schemaVersion": 2,
+   "mediaType": "application/vnd.oci.image.index.v1+json",
+   "manifests": [
+      {
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+         "size": 1427,
+         "digest": "sha256:b9122406ac4c468c08f83531a17ffaf66d5ae85c74fa253cc5869860c21870f2",
+         "platform": {
+            "architecture": "amd64",
+            "os": "linux"
+         }
+      },
+      {
+         "mediaType": "application/vnd.oci.image.manifest.v1+json",
+         "size": 564,
+         "digest": "sha256:a9a2aab5105be20b4ea39ed78fee4ed7f3654b011161d1acbc10e4c7076af9e3",
+         "platform": {
+            "architecture": "unknown",
+            "os": "unknown"
+         }
+      }
+   ]
+}
+=== GIT LOG LAST 5 COMMITS ===
+44d15f1 Implement system and application health monitoring scripts
+dc4c9a7 Configure TLS termination using Traefik Kubernetes Ingress
+39e8742 Implemented pull-based automated kubernetes deployment
+3e130ce Add Automated GHCR Publishing
+2550c48 Adding Automated Docker build and HTTP Testing

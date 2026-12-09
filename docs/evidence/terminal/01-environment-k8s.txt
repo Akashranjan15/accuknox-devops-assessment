@@ -1,0 +1,68 @@
+=== KUBERNETES VERSION ===
+Client Version: v1.37.0
+Kustomize Version: v5.8.1
+Server Version: v1.37.0
+=== EXISTING KUBERNETES RESOURCES (wisecow) ===
+NAME                          READY   STATUS    RESTARTS   AGE     IP           NODE       NOMINATED NODE   READINESS GATES
+pod/wisecow-996685cc9-79ml6   1/1     Running   0          7h13m   10.244.0.5   minikube   <none>           <none>
+pod/wisecow-996685cc9-klc5x   1/1     Running   0          7h13m   10.244.0.6   minikube   <none>           <none>
+
+NAME                      TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE     SELECTOR
+service/wisecow-service   ClusterIP   10.105.224.18   <none>        80/TCP    3d18h   app=wisecow
+
+NAME                      READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                                                   SELECTOR
+deployment.apps/wisecow   2/2     2            2           3d19h   wisecow      ghcr.io/akashranjan15/wisecow:39e8742c50dea2cc6137b68f66c03d2b25b3f014   app=wisecow
+
+NAME                                 DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                                                                   SELECTOR
+replicaset.apps/wisecow-56c49d8697   0         0         0       3d19h   wisecow      wisecow:v1.0                                                             app=wisecow,pod-template-hash=56c49d8697
+replicaset.apps/wisecow-69989fc557   0         0         0       44h     wisecow      ghcr.io/akashranjan15/wisecow:3e130cee87006bec8b4213a381c8d1c3d0d92ad3   app=wisecow,pod-template-hash=69989fc557
+replicaset.apps/wisecow-996685cc9    2         2         2       7h13m   wisecow      ghcr.io/akashranjan15/wisecow:39e8742c50dea2cc6137b68f66c03d2b25b3f014   app=wisecow,pod-template-hash=996685cc9
+replicaset.apps/wisecow-9c47554f4    0         0         0       3d16h   wisecow      wisecow:v1.1                                                             app=wisecow,pod-template-hash=9c47554f4
+
+NAME                                        CLASS     HOSTS          ADDRESS   PORTS     AGE
+ingress.networking.k8s.io/wisecow-ingress   traefik   wisecow.test             80, 443   87m
+
+NAME                                                   ADDRESSTYPE   PORTS   ENDPOINTS               AGE
+endpointslice.discovery.k8s.io/wisecow-service-rnj5b   IPv4          4499    10.244.0.5,10.244.0.6   3d18h
+
+NAME                 TYPE                             DATA   AGE
+secret/ghcr-secret   kubernetes.io/dockerconfigjson   1      45h
+secret/wisecow-tls   kubernetes.io/tls                2      125m
+=== INGRESSCLASS & TRAEFIK ===
+NAME                CONTROLLER                      PARAMETERS   AGE
+traefik (default)   traefik.io/ingress-controller   <none>       3h44m
+kube-system   pod/traefik-694bf4bcbf-5bwzc           1/1     Running   0               3h44m
+kube-system   service/traefik           LoadBalancer   10.110.158.77   <pending>     8080:32669/TCP,80:31955/TCP,443:31184/TCP   3h44m
+=== DOCKER CONTAINERS & PORTS ===
+NAMES      IMAGE                                 STATUS       PORTS
+minikube   gcr.io/k8s-minikube/kicbase:v0.0.51   Up 8 hours   127.0.0.1:32768->22/tcp, 127.0.0.1:32769->2376/tcp, 127.0.0.1:32770->5000/tcp, 127.0.0.1:32771->8443/tcp, 127.0.0.1:32772->32443/tcp
+Netid State  Recv-Q Send-Q                        Local Address:Port  Peer Address:PortProcess                                      
+udp   UNCONN 0      0                                   0.0.0.0:4500       0.0.0.0:*                                                
+udp   UNCONN 0      0                               224.0.0.251:5353       0.0.0.0:*    users:(("chrome",pid=10279,fd=28))          
+udp   UNCONN 0      0                                   0.0.0.0:5353       0.0.0.0:*                                                
+udp   UNCONN 0      0                             192.168.122.1:53         0.0.0.0:*                                                
+udp   UNCONN 0      0                                127.0.0.54:53         0.0.0.0:*                                                
+udp   UNCONN 0      0                             127.0.0.53%lo:53         0.0.0.0:*                                                
+udp   UNCONN 0      0                            0.0.0.0%virbr0:67         0.0.0.0:*                                                
+udp   UNCONN 1920   0                                   0.0.0.0:68         0.0.0.0:*                                                
+udp   UNCONN 0      0                             192.168.1.255:137        0.0.0.0:*                                                
+udp   UNCONN 0      0                              192.168.1.22:137        0.0.0.0:*                                                
+udp   UNCONN 0      0                            192.168.49.255:137        0.0.0.0:*                                                
+udp   UNCONN 0      0                              192.168.49.1:137        0.0.0.0:*                                                
+udp   UNCONN 0      0                            172.17.255.255:137        0.0.0.0:*                                                
+udp   UNCONN 0      0                                172.17.0.1:137        0.0.0.0:*                                                
+udp   UNCONN 0      0                           192.168.122.255:137        0.0.0.0:*                                                
+udp   UNCONN 0      0                             192.168.122.1:137        0.0.0.0:*                                                
+udp   UNCONN 0      0                                   0.0.0.0:137        0.0.0.0:*                                                
+udp   UNCONN 0      0                             192.168.1.255:138        0.0.0.0:*                                                
+udp   UNCONN 0      0                              192.168.1.22:138        0.0.0.0:*                                                
+udp   UNCONN 0      0                            192.168.49.255:138        0.0.0.0:*                                                
+udp   UNCONN 0      0                              192.168.49.1:138        0.0.0.0:*                                                
+udp   UNCONN 0      0                            172.17.255.255:138        0.0.0.0:*                                                
+udp   UNCONN 0      0                                172.17.0.1:138        0.0.0.0:*                                                
+udp   UNCONN 0      0                           192.168.122.255:138        0.0.0.0:*                                                
+udp   UNCONN 0      0                             192.168.122.1:138        0.0.0.0:*                                                
+udp   UNCONN 0      0                                   0.0.0.0:138        0.0.0.0:*                                                
+udp   UNCONN 0      0                                   0.0.0.0:500        0.0.0.0:*                                                
+udp   UNCONN 0      0                                      [::]:4500          [::]:*                                                
+udp   UNCONN 0      0                                      [::]:5353          [::]:*                                                

@@ -1,6 +1,6 @@
 FROM debian:bookworm-slim
 
-RUN apt-get update && apt-get install -y --no-install-recommends bash fortune-mod fortunes-min cowsay netcat-openbsd && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends bash fortune-mod fortunes-min cowsay socat && rm -rf /var/lib/apt/lists/*
 
 ENV PATH="/usr/games:${PATH}"
 

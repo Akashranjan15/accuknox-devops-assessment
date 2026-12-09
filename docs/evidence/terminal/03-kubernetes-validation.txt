@@ -1,0 +1,63 @@
+=== TIMESTAMP ===
+2026-12-09T17:56:49+05:30
+=== SERVER-SIDE DRY-RUN VALIDATION OF MANIFESTS ===
+--- Dry-run: k8s/namespace.yaml ---
+namespace/wisecow unchanged (server dry run)
+--- Dry-run: k8s/deployment.yaml ---
+deployment.apps/wisecow configured (server dry run)
+--- Dry-run: k8s/service.yaml ---
+service/wisecow-service unchanged (server dry run)
+--- Dry-run: k8s/ingress.yaml ---
+ingress.networking.k8s.io/wisecow-ingress unchanged (server dry run)
+=== NAMESPACE ===
+NAME      STATUS   AGE
+wisecow   Active   3d22h
+=== DEPLOYMENT & ROLLOUT STATUS ===
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES                                                                   SELECTOR
+wisecow   2/2     2            2           3d19h   wisecow      ghcr.io/akashranjan15/wisecow:39e8742c50dea2cc6137b68f66c03d2b25b3f014   app=wisecow
+deployment "wisecow" successfully rolled out
+=== REPLICASETS ===
+NAME                 DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES                                                                   SELECTOR
+wisecow-56c49d8697   0         0         0       3d19h   wisecow      wisecow:v1.0                                                             app=wisecow,pod-template-hash=56c49d8697
+wisecow-69989fc557   0         0         0       44h     wisecow      ghcr.io/akashranjan15/wisecow:3e130cee87006bec8b4213a381c8d1c3d0d92ad3   app=wisecow,pod-template-hash=69989fc557
+wisecow-996685cc9    2         2         2       7h15m   wisecow      ghcr.io/akashranjan15/wisecow:39e8742c50dea2cc6137b68f66c03d2b25b3f014   app=wisecow,pod-template-hash=996685cc9
+wisecow-9c47554f4    0         0         0       3d16h   wisecow      wisecow:v1.1                                                             app=wisecow,pod-template-hash=9c47554f4
+=== PODS, IMAGE TAGS & RESTART COUNTS ===
+NAME                      READY   STATUS    RESTARTS   AGE     IP           NODE       NOMINATED NODE   READINESS GATES
+wisecow-996685cc9-79ml6   1/1     Running   0          7h15m   10.244.0.5   minikube   <none>           <none>
+wisecow-996685cc9-klc5x   1/1     Running   0          7h15m   10.244.0.6   minikube   <none>           <none>
+wisecow-996685cc9-79ml6	phase=Running	ready=true	restarts=0	image=ghcr.io/akashranjan15/wisecow:39e8742c50dea2cc6137b68f66c03d2b25b3f014
+wisecow-996685cc9-klc5x	phase=Running	ready=true	restarts=0	image=ghcr.io/akashranjan15/wisecow:39e8742c50dea2cc6137b68f66c03d2b25b3f014
+=== SERVICE & ENDPOINTSLICES ===
+NAME              TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE     SELECTOR
+wisecow-service   ClusterIP   10.105.224.18   <none>        80/TCP    3d18h   app=wisecow
+NAME                    ADDRESSTYPE   PORTS   ENDPOINTS               AGE
+wisecow-service-rnj5b   IPv4          4499    10.244.0.5,10.244.0.6   3d18h
+=== INGRESS & INGRESSCLASS ===
+NAME              CLASS     HOSTS          ADDRESS   PORTS     AGE
+wisecow-ingress   traefik   wisecow.test             80, 443   90m
+NAME                CONTROLLER                      PARAMETERS   AGE
+traefik (default)   traefik.io/ingress-controller   <none>       3h47m
+=== SECRETS METADATA ONLY ===
+NAME          TYPE                             DATA   AGE
+ghcr-secret   kubernetes.io/dockerconfigjson   1      45h
+wisecow-tls   kubernetes.io/tls                2      128m
+=== DEPLOYED IMAGE VS LOCAL/REMOTE GIT HEAD ===
+Deployed image: ghcr.io/akashranjan15/wisecow:39e8742c50dea2cc6137b68f66c03d2b25b3f014
+Local HEAD SHA: 44d15f1c08ed33e2459ace98999c174e0f198405
+Remote main SHA: 44d15f1c08ed33e2459ace98999c174e0f198405
+=== TEMPORARY PORT-FORWARD HTTP TEST (127.0.0.1:18081 -> svc/wisecow-service:80) ===
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 307
+Connection: close
+
+<pre> _________________________________________
+/ It may or may not be worthwhile, but it \
+\ still has to be done.                   /
+ -----------------------------------------
+        \   ^__^
+         \  (oo)\_______
+            (__)\       )\/\
+                ||----w |
+                ||     ||</pre>

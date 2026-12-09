@@ -1,0 +1,221 @@
+Sending build context to Docker daemon  885.8kB
+Step 1/10 : FROM debian:bookworm-slim
+ ---> e67eeead736f
+Step 2/10 : RUN apt-get update && apt-get install -y --no-install-recommends bash fortune-mod fortunes-min cowsay socat && rm -rf /var/lib/apt/lists/*
+ ---> Running in fe383ef63fe2
+Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [391 kB]
+Fetched 9429 kB in 5s (1769 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+bash is already the newest version (5.2.15-2+b13).
+bash set to manually installed.
+The following additional packages will be installed:
+  libgdbm-compat4 libgdbm6 libgssapi-krb5-2 libk5crypto3 libkeyutils1
+  libkrb5-3 libkrb5support0 libnsl2 libperl5.36 librecode0 libssl3
+  libtext-charwidth-perl libtirpc-common libtirpc3 libwrap0 perl
+  perl-modules-5.36
+Suggested packages:
+  filters cowsay-off fortunes x11-utils bsdmainutils gdbm-l10n krb5-doc
+  krb5-user sensible-utils perl-doc libterm-readline-gnu-perl
+  | libterm-readline-perl-perl make libtap-harness-archive-perl
+Recommended packages:
+  krb5-locales netbase
+The following NEW packages will be installed:
+  cowsay fortune-mod fortunes-min libgdbm-compat4 libgdbm6 libgssapi-krb5-2
+  libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0 libnsl2 libperl5.36
+  librecode0 libssl3 libtext-charwidth-perl libtirpc-common libtirpc3 libwrap0
+  perl perl-modules-5.36 socat
+0 upgraded, 21 newly installed, 0 to remove and 16 not upgraded.
+Need to get 11.2 MB of archives.
+After this operation, 61.2 MB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 perl-modules-5.36 all 5.36.0-7+deb12u4 [2817 kB]
+Get:2 http://deb.debian.org/debian bookworm/main amd64 libgdbm6 amd64 1.23-3 [72.2 kB]
+Get:3 http://deb.debian.org/debian bookworm/main amd64 libgdbm-compat4 amd64 1.23-3 [48.2 kB]
+Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 libperl5.36 amd64 5.36.0-7+deb12u4 [4208 kB]
+Get:5 http://deb.debian.org/debian-security bookworm-security/main amd64 perl amd64 5.36.0-7+deb12u4 [239 kB]
+Get:6 http://deb.debian.org/debian bookworm/main amd64 libtext-charwidth-perl amd64 0.04-11 [9496 B]
+Get:7 http://deb.debian.org/debian bookworm/main amd64 cowsay all 3.03+dfsg2-8 [21.4 kB]
+Get:8 http://deb.debian.org/debian bookworm/main amd64 librecode0 amd64 3.6-25 [524 kB]
+Get:9 http://deb.debian.org/debian bookworm/main amd64 fortune-mod amd64 1:1.99.1-7.3 [38.3 kB]
+Get:10 http://deb.debian.org/debian bookworm/main amd64 fortunes-min all 1:1.99.1-7.3 [56.5 kB]
+Get:11 http://deb.debian.org/debian bookworm/main amd64 libkrb5support0 amd64 1.20.1-2+deb12u5 [33.2 kB]
+Get:12 http://deb.debian.org/debian bookworm/main amd64 libk5crypto3 amd64 1.20.1-2+deb12u5 [79.7 kB]
+Get:13 http://deb.debian.org/debian bookworm/main amd64 libkeyutils1 amd64 1.6.3-2 [8808 B]
+Get:14 http://deb.debian.org/debian-security bookworm-security/main amd64 libssl3 amd64 3.0.22-1~deb12u2 [2040 kB]
+Get:15 http://deb.debian.org/debian bookworm/main amd64 libkrb5-3 amd64 1.20.1-2+deb12u5 [332 kB]
+Get:16 http://deb.debian.org/debian bookworm/main amd64 libgssapi-krb5-2 amd64 1.20.1-2+deb12u5 [135 kB]
+Get:17 http://deb.debian.org/debian bookworm/main amd64 libtirpc-common all 1.3.3+ds-1 [14.0 kB]
+Get:18 http://deb.debian.org/debian bookworm/main amd64 libtirpc3 amd64 1.3.3+ds-1 [85.2 kB]
+Get:19 http://deb.debian.org/debian bookworm/main amd64 libnsl2 amd64 1.3.0-2 [39.5 kB]
+Get:20 http://deb.debian.org/debian bookworm/main amd64 libwrap0 amd64 7.6.q-32 [54.9 kB]
+Get:21 http://deb.debian.org/debian bookworm/main amd64 socat amd64 1.7.4.4-2 [375 kB]
+[91mdebconf: delaying package configuration, since apt-utils is not installed
+[0mFetched 11.2 MB in 3s (3907 kB/s)
+Selecting previously unselected package perl-modules-5.36.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+Preparing to unpack .../00-perl-modules-5.36_5.36.0-7+deb12u4_all.deb ...
+Unpacking perl-modules-5.36 (5.36.0-7+deb12u4) ...
+Selecting previously unselected package libgdbm6:amd64.
+Preparing to unpack .../01-libgdbm6_1.23-3_amd64.deb ...
+Unpacking libgdbm6:amd64 (1.23-3) ...
+Selecting previously unselected package libgdbm-compat4:amd64.
+Preparing to unpack .../02-libgdbm-compat4_1.23-3_amd64.deb ...
+Unpacking libgdbm-compat4:amd64 (1.23-3) ...
+Selecting previously unselected package libperl5.36:amd64.
+Preparing to unpack .../03-libperl5.36_5.36.0-7+deb12u4_amd64.deb ...
+Unpacking libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+Selecting previously unselected package perl.
+Preparing to unpack .../04-perl_5.36.0-7+deb12u4_amd64.deb ...
+Unpacking perl (5.36.0-7+deb12u4) ...
+Selecting previously unselected package libtext-charwidth-perl:amd64.
+Preparing to unpack .../05-libtext-charwidth-perl_0.04-11_amd64.deb ...
+Unpacking libtext-charwidth-perl:amd64 (0.04-11) ...
+Selecting previously unselected package cowsay.
+Preparing to unpack .../06-cowsay_3.03+dfsg2-8_all.deb ...
+Unpacking cowsay (3.03+dfsg2-8) ...
+Selecting previously unselected package librecode0:amd64.
+Preparing to unpack .../07-librecode0_3.6-25_amd64.deb ...
+Unpacking librecode0:amd64 (3.6-25) ...
+Selecting previously unselected package fortune-mod.
+Preparing to unpack .../08-fortune-mod_1%3a1.99.1-7.3_amd64.deb ...
+Unpacking fortune-mod (1:1.99.1-7.3) ...
+Selecting previously unselected package fortunes-min.
+Preparing to unpack .../09-fortunes-min_1%3a1.99.1-7.3_all.deb ...
+Unpacking fortunes-min (1:1.99.1-7.3) ...
+Selecting previously unselected package libkrb5support0:amd64.
+Preparing to unpack .../10-libkrb5support0_1.20.1-2+deb12u5_amd64.deb ...
+Unpacking libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+Selecting previously unselected package libk5crypto3:amd64.
+Preparing to unpack .../11-libk5crypto3_1.20.1-2+deb12u5_amd64.deb ...
+Unpacking libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+Selecting previously unselected package libkeyutils1:amd64.
+Preparing to unpack .../12-libkeyutils1_1.6.3-2_amd64.deb ...
+Unpacking libkeyutils1:amd64 (1.6.3-2) ...
+Selecting previously unselected package libssl3:amd64.
+Preparing to unpack .../13-libssl3_3.0.22-1~deb12u2_amd64.deb ...
+Unpacking libssl3:amd64 (3.0.22-1~deb12u2) ...
+Selecting previously unselected package libkrb5-3:amd64.
+Preparing to unpack .../14-libkrb5-3_1.20.1-2+deb12u5_amd64.deb ...
+Unpacking libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+Selecting previously unselected package libgssapi-krb5-2:amd64.
+Preparing to unpack .../15-libgssapi-krb5-2_1.20.1-2+deb12u5_amd64.deb ...
+Unpacking libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+Selecting previously unselected package libtirpc-common.
+Preparing to unpack .../16-libtirpc-common_1.3.3+ds-1_all.deb ...
+Unpacking libtirpc-common (1.3.3+ds-1) ...
+Selecting previously unselected package libtirpc3:amd64.
+Preparing to unpack .../17-libtirpc3_1.3.3+ds-1_amd64.deb ...
+Unpacking libtirpc3:amd64 (1.3.3+ds-1) ...
+Selecting previously unselected package libnsl2:amd64.
+Preparing to unpack .../18-libnsl2_1.3.0-2_amd64.deb ...
+Unpacking libnsl2:amd64 (1.3.0-2) ...
+Selecting previously unselected package libwrap0:amd64.
+Preparing to unpack .../19-libwrap0_7.6.q-32_amd64.deb ...
+Unpacking libwrap0:amd64 (7.6.q-32) ...
+Selecting previously unselected package socat.
+Preparing to unpack .../20-socat_1.7.4.4-2_amd64.deb ...
+Unpacking socat (1.7.4.4-2) ...
+Setting up librecode0:amd64 (3.6-25) ...
+Setting up libtext-charwidth-perl:amd64 (0.04-11) ...
+Setting up libkeyutils1:amd64 (1.6.3-2) ...
+Setting up libtirpc-common (1.3.3+ds-1) ...
+Setting up libssl3:amd64 (3.0.22-1~deb12u2) ...
+Setting up libkrb5support0:amd64 (1.20.1-2+deb12u5) ...
+Setting up perl-modules-5.36 (5.36.0-7+deb12u4) ...
+Setting up fortunes-min (1:1.99.1-7.3) ...
+Setting up libk5crypto3:amd64 (1.20.1-2+deb12u5) ...
+Setting up fortune-mod (1:1.99.1-7.3) ...
+Setting up libkrb5-3:amd64 (1.20.1-2+deb12u5) ...
+Setting up libgdbm6:amd64 (1.23-3) ...
+Setting up libgssapi-krb5-2:amd64 (1.20.1-2+deb12u5) ...
+Setting up libgdbm-compat4:amd64 (1.23-3) ...
+Setting up libperl5.36:amd64 (5.36.0-7+deb12u4) ...
+Setting up libtirpc3:amd64 (1.3.3+ds-1) ...
+Setting up perl (5.36.0-7+deb12u4) ...
+Setting up libnsl2:amd64 (1.3.0-2) ...
+Setting up cowsay (3.03+dfsg2-8) ...
+Setting up libwrap0:amd64 (7.6.q-32) ...
+Setting up socat (1.7.4.4-2) ...
+Processing triggers for libc-bin (2.36-9+deb12u14) ...
+ ---> Removed intermediate container fe383ef63fe2
+ ---> 69965fb34fe1
+Step 3/10 : ENV PATH="/usr/games:${PATH}"
+ ---> Running in ad72312630c0
+ ---> Removed intermediate container ad72312630c0
+ ---> 3681815182ad
+Step 4/10 : RUN groupadd -g 10001 wisecow && useradd -u 10001 -g 10001 wisecow
+ ---> Running in d9eb1241fa06
+ ---> Removed intermediate container d9eb1241fa06
+ ---> 5d825b4a1384
+Step 5/10 : WORKDIR /app
+ ---> Running in b1b499288393
+ ---> Removed intermediate container b1b499288393
+ ---> 4fd3d60f3049
+Step 6/10 : COPY wisecow.sh /app/wisecow.sh
+ ---> aaa9ad00d9bd
+Step 7/10 : RUN chmod +x wisecow.sh && chown -R wisecow:wisecow /app
+ ---> Running in be45bd208220
+ ---> Removed intermediate container be45bd208220
+ ---> 7ab0e115b1fc
+Step 8/10 : USER wisecow
+ ---> Running in dfd07e146fe7
+ ---> Removed intermediate container dfd07e146fe7
+ ---> 759b8fbf1e66
+Step 9/10 : EXPOSE 4499
+ ---> Running in f46cb308605b
+ ---> Removed intermediate container f46cb308605b
+ ---> 5ef78a160a18
+Step 10/10 : CMD ["./wisecow.sh"]
+ ---> Running in afb85111b73e
+ ---> Removed intermediate container afb85111b73e
+ ---> 4c07cc2828a9
+Successfully built 4c07cc2828a9
+Successfully tagged wisecow-acceptance:fixed
+15030e02e3df1230c84426e12c0432fc5f21bae72eb5676da3028cd42709de77
+=== TIMESTAMP ===
+2026-12-09T18:30:25.793461+05:30
+=== BUILD FIXED IMAGE ===
+
+=== NON-ROOT & PROCESS VERIFICATION ===
+uid=10001(wisecow) gid=10001(wisecow) groups=10001(wisecow)
+USER                UID                 PID                 COMMAND
+10001               10001               223085              socat
+
+=== HTML ESCAPING CHECK ===
+escape_html('AT&T <cow> & more') => 'AT&amp;T &lt;cow&gt; &amp; more'
+
+=== TEST 1: 30 SEQUENTIAL HTTP REQUESTS ===
+Sequential result: 30/30 passed | min=0.0791s max=0.1884s avg=0.0903s
+  Sample #1: HTTP 200 | Content-Length=291 (actual=291B, match=True) | valid=True | 0.1884s
+  Sample #2: HTTP 200 | Content-Length=336 (actual=336B, match=True) | valid=True | 0.0943s
+  Sample #3: HTTP 200 | Content-Length=257 (actual=257B, match=True) | valid=True | 0.0962s
+  Sample #4: HTTP 200 | Content-Length=467 (actual=467B, match=True) | valid=True | 0.0970s
+  Sample #5: HTTP 200 | Content-Length=1407 (actual=1407B, match=True) | valid=True | 0.1047s
+
+=== TEST 2: 20 CONCURRENT HTTP REQUESTS (CONCURRENCY=5) ===
+Concurrent result: 20/20 passed | min=0.1008s max=0.1587s avg=0.1306s
+
+=== TEST 3: MALFORMED & DISCONNECTED CLIENTS ===
+Post-malformed/disconnect check: HTTP 200 | Content-Length=269 (actual=269B, match=True) | valid=True
+
+=== TEST 4: PROCESS STILL RUNNING & NO ZOMBIES ===
+Container: wisecow-acceptance-tmp Up 7 seconds
+Processes:
+USER                UID                 PID                 STAT                COMMAND
+10001               10001               223085              Ss                  socat
+
+=== TEST 5: GRACEFUL CONTAINER TERMINATION (docker stop -t 5) ===
+docker stop completed in 2.832s with container ExitCode=143
+
+=== CONTAINER LOGS TAIL ===
+Total log lines: 53 | First line: Wisdom served on port=4499...
+Last 5 log lines: ['GET / HTTP/1.1', 'GET / HTTP/1.1', 'GET / HTTP/1.1', 'GET / HTTP/1.1', 'GET / HTTP/1.1']
+
+Temporary container and image cleaned up.

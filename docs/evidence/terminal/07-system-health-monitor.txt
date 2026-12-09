@@ -1,0 +1,51 @@
+=== TIMESTAMP ===
+2026-12-09T18:02:10+05:30
+=== PYTHON SYNTAX CHECK ===
+system_health_monitor.py syntax OK
+=== LIVE MONITORING SAMPLES + GRACEFUL SIGINT SHUTDOWN ===
+System Health Monitor Started
+Log file: /home/Akash/Akash Project/accuknox-devops-assessment/scripts/system_health.log
+Press Ctrl+C to stop monitoring
+
+=============================================
+2026-12-09 18:02:12
+=============================================
+[OK] CPU Usage: 79.33%
+[OK] Memory Usage: 59.92%
+[ALERT] Disk Usage exceeded threshold: 84.48% > 80%
+[OK] Process Count: 467.00 processes
+
+=============================================
+2026-12-09 18:02:23
+=============================================
+[OK] CPU Usage: 31.14%
+[OK] Memory Usage: 61.17%
+[ALERT] Disk Usage exceeded threshold: 84.48% > 80%
+[OK] Process Count: 467.00 processes
+
+=============================================
+2026-12-09 18:02:34
+=============================================
+[OK] CPU Usage: 36.41%
+[OK] Memory Usage: 60.06%
+[ALERT] Disk Usage exceeded threshold: 84.48% > 80%
+[OK] Process Count: 465.00 processes
+
+System Health Monitor Stopped
+Exit code after SIGINT: 0
+
+=== ISOLATED THRESHOLD ALERT TEST (IN-MEMORY OVERRIDE) ===
+Live readings: CPU=38.18%, Mem=59.93%, Disk=84.48%, Procs=464
+--- Simulating low thresholds (CPU>1%, Mem>1%, Disk>1%, Procs>10) ---
+[ALERT] CPU Usage exceeded threshold: 38.18% > 1%
+[ALERT] Memory Usage exceeded threshold: 59.93% > 1%
+[ALERT] Disk Usage exceeded threshold: 84.48% > 1%
+[ALERT] Process Count exceeded threshold: 464.00 processes > 10 processes
+=== NEW LOG ENTRIES IN scripts/system_health.log ===
+2026-12-09 18:02:12,479 - WARNING - Disk Usage exceeded threshold: 84.48% > 80%
+2026-12-09 18:02:23,483 - WARNING - Disk Usage exceeded threshold: 84.48% > 80%
+2026-12-09 18:02:34,489 - WARNING - Disk Usage exceeded threshold: 84.48% > 80%
+2026-12-09 18:02:36,539 - WARNING - CPU Usage exceeded threshold: 38.18% > 1%
+2026-12-09 18:02:36,540 - WARNING - Memory Usage exceeded threshold: 59.93% > 1%
+2026-12-09 18:02:36,540 - WARNING - Disk Usage exceeded threshold: 84.48% > 1%
+2026-12-09 18:02:36,540 - WARNING - Process Count exceeded threshold: 464.00 processes > 10 processes

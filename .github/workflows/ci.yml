@@ -35,7 +35,24 @@ jobs:
            docker ps
            sleep 3
       -  name:  Test HTTP response
-         run:  curl -fsS --max-time 5 http://127.0.0.1:8080
+         run:  |
+           set -euo pipefail
+           for i in $(seq 1 5); do
+             BODY=$(curl -fsS --max-time 5 -w "\nHTTP_CODE:%{http_code}" http://127.0.0.1:8080/)
+             CODE=$(printf '%s\n' "$BODY" | tail -n1 | cut -d: -f2)
+             HTML=$(printf '%s\n' "$BODY" | sed '$d')
+             test "$CODE" = "200"
+             grep -q "<pre>" <<<"$HTML"
+             grep -q "</pre>" <<<"$HTML"
+             grep -q "\^__\^" <<<"$HTML"
+           done
+           seq 1 5 | xargs -P 5 -I {} bash -c '
+             set -euo pipefail
+             OUT=$(curl -fsS --max-time 5 http://127.0.0.1:8080/)
+             grep -q "<pre>" <<<"$OUT"
+             grep -q "</pre>" <<<"$OUT"
+           '
+           docker rm -f wisecow-ci-test
       -  name:  Login to GHCR
          env:
            GHCR_TOKEN:  ${{ secrets.GITHUB_TOKEN }}

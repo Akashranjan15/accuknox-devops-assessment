@@ -1,0 +1,35 @@
+=== TIMESTAMP BEFORE START ===
+2026-12-09T17:58:04+05:30
+=== TIMER STATUS AFTER START ===
+NEXT LEFT LAST                        PASSED UNIT                 ACTIVATES
+-       - Wed 2026-12-09 17:58:04 IST 2s ago wisecow-deploy.timer wisecow-deploy.service
+
+1 timers listed.
+Pass --all to see loaded but inactive timers, too.
+● wisecow-deploy.timer - Check for Wisecow updates every minute
+     Loaded: loaded (/home/Akash/.config/systemd/user/wisecow-deploy.timer; disabled; preset: enabled)
+     Active: active (running) since Wed 2026-12-09 17:58:04 IST; 2s ago
+ Invocation: 3888d0c68bf0468f97032a3523e2c015
+    Trigger: n/a
+   Triggers: ● wisecow-deploy.service
+
+Dec 09 17:58:04 Aravinth-Ubuntu systemd[8202]: Started wisecow-deploy.timer - Check for Wisecow updates every minute.
+
+● wisecow-deploy.service - Wisecow Automated Kubernetes Deployment
+     Loaded: loaded (/home/Akash/.config/systemd/user/wisecow-deploy.service; static)
+     Active: activating (start) since Wed 2026-12-09 17:58:04 IST; 2s ago
+        Job: 1269
+ Invocation: e80f081a033b43b883400f5ae9b23371
+TriggeredBy: ● wisecow-deploy.timer
+   Main PID: 205245 (bash)
+      Tasks: 19 (limit: 16654)
+     Memory: 36.1M (peak: 36.3M)
+        CPU: 1.046s
+     CGroup: /user.slice/user-1001.slice/user@1001.service/app.slice/wisecow-deploy.service
+             ├─205245 /usr/bin/bash "/home/Akash/Akash Project/accuknox-devops-assessment/scripts/deploy.sh"
+             ├─205282 minikube kubectl -- get deployment wisecow -n wisecow -o "jsonpath={.spec.template.spec.containers[0].image}"
+             └─205294 /home/Akash/.minikube/cache/linux/amd64/v1.37.0/kubectl get deployment wisecow --cluster=minikube -n wisecow -o "jsonpath={.spec.template.spec.containers[0].image}"
+
+Dec 09 17:58:04 Aravinth-Ubuntu systemd[8202]: Starting wisecow-deploy.service - Wisecow Automated Kubernetes Deployment...
+Dec 09 17:58:06 Aravinth-Ubuntu bash[205245]: Latest commit: 44d15f1c08ed33e2459ace98999c174e0f198405
+Dec 09 17:58:06 Aravinth-Ubuntu bash[205245]: Latest image: ghcr.io/akashranjan15/wisecow:44d15f1c08ed33e2459ace98999c174e0f198405
