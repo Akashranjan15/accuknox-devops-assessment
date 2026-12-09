@@ -1,0 +1,11 @@
+[Unit]
+Description=Check for Wisecow updates every minute
+
+[Timer]
+OnStartupSec=30s
+OnUnitInactiveSec=60s
+AccuracySec=1s
+Unit=wisecow-deploy.service
+
+[Install]
+WantedBy=timers.target

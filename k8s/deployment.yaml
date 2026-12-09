@@ -13,9 +13,11 @@ spec:
       labels:
         app:  wisecow
     spec:
+      imagePullSecrets:
+        -  name:  ghcr-secret
       containers:
         -  name:  wisecow
-           image:  wisecow:v1.1
+           image: ghcr.io/akashranjan15/wisecow:3e130cee87006bec8b4213a381c8d1c3d0d92ad3
            imagePullPolicy:  IfNotPresent
            ports:
              -  containerPort:  4499

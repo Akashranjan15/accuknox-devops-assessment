@@ -1,0 +1,6 @@
+[Unit]
+Description=Wisecow Automated Kubernetes Deployment
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash "%h/Akash Project/accuknox-devops-assessment/scripts/deploy.sh"
